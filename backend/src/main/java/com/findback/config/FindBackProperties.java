@@ -6,7 +6,9 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 /** Typed application settings bound from the {@code findback.*} namespace. */
 @ConfigurationProperties(prefix = "findback")
 public record FindBackProperties(String campusTimeZone, Storage storage, Demo demo, Security security,
-        Matching matching) {
+        Matching matching, Admin admin) {
+
+    public record Admin(String email, String password) {}
 
     public java.time.ZoneId zoneId() {
         return java.time.ZoneId.of(campusTimeZone == null ? "UTC" : campusTimeZone);

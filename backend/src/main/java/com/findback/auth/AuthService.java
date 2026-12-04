@@ -1,5 +1,6 @@
 package com.findback.auth;
 
+import com.findback.audit.AuditService;
 import com.findback.common.ApiException;
 import com.findback.user.Role;
 import com.findback.user.User;
@@ -38,10 +39,11 @@ public class AuthService {
     private final SessionAuthenticationStrategy sessionStrategy;
     private final Clock clock;
     private final AuthRateLimits limits;
+    private final AuditService audit;
 
     public AuthService(UserRepository users, PasswordEncoder passwordEncoder,
             AuthenticationManager authenticationManager, SecurityContextRepository securityContextRepository,
-            SessionAuthenticationStrategy sessionStrategy, Clock clock, AuthRateLimits limits) {
+            SessionAuthenticationStrategy sessionStrategy, Clock clock, AuthRateLimits limits, AuditService audit) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
         this.authenticationManager = authenticationManager;
@@ -49,6 +51,7 @@ public class AuthService {
         this.sessionStrategy = sessionStrategy;
         this.clock = clock;
         this.limits = limits;
+        this.audit = audit;
     }
 
     @Transactional
@@ -65,6 +68,7 @@ public class AuthService {
         User user = users.save(new User(email, passwordEncoder.encode(request.password()),
                 request.displayName(), Role.USER));
         limits.registrationsByIp().record(ip);
+        audit.record(user.getId(), "USER_REGISTERED", "USER", user.getId(), null);
         log.info("Registered user id={}", user.getId());
         establishSession(authenticate(email, request.password()), http, response);
         user.recordLogin(clock.instant());

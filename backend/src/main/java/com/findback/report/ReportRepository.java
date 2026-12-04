@@ -33,6 +33,9 @@ public interface ReportRepository extends JpaRepository<Report, Long> {
 
     List<Report> findByOwnerIdAndStatus(Long ownerId, ReportStatus status);
 
+    @EntityGraph(attributePaths = "owner")
+    Page<Report> findByStatusIn(Collection<ReportStatus> statuses, Pageable pageable);
+
     long countByOwnerIdAndTypeAndStatus(Long ownerId, ReportType type, ReportStatus status);
 
     long countByStatus(ReportStatus status);

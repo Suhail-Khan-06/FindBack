@@ -1,5 +1,6 @@
 package com.findback.claim;
 
+import com.findback.audit.AuditService;
 import com.findback.auth.UserPrincipal;
 import com.findback.claim.ClaimDtos.Actions;
 import com.findback.claim.ClaimDtos.ClaimDetail;
@@ -46,15 +47,17 @@ public class ClaimService {
     private final UserRepository users;
     private final CampusLocationRepository locations;
     private final NotificationService notifications;
+    private final AuditService audit;
     private final Clock clock;
 
     public ClaimService(ClaimRepository claims, ReportRepository reports, UserRepository users,
-            CampusLocationRepository locations, NotificationService notifications, Clock clock) {
+            CampusLocationRepository locations, NotificationService notifications, AuditService audit, Clock clock) {
         this.claims = claims;
         this.reports = reports;
         this.users = users;
         this.locations = locations;
         this.notifications = notifications;
+        this.audit = audit;
         this.clock = clock;
     }
 
@@ -93,6 +96,7 @@ public class ClaimService {
                 "New ownership claim for " + report.getTitle(),
                 "Someone answered your verification question. Review their answer before approving.",
                 "/claims/" + claim.getId());
+        audit.record(principal.id(), "CLAIM_SUBMITTED", "CLAIM", claim.getId(), "report " + reportId);
         log.info("Claim submitted id={} report={}", claim.getId(), reportId);
         return detail(claims.findDetailedById(claim.getId()).orElseThrow(), principal);
     }
@@ -136,6 +140,7 @@ public class ClaimService {
                 "Your claim for " + report.getTitle() + " was approved",
                 "Arrange a safe handover at a campus help desk using the claim chat, then confirm once you have the item.",
                 "/claims/" + claim.getId());
+        audit.record(finder.id(), "CLAIM_APPROVED", "CLAIM", claim.getId(), "report " + report.getId());
         log.info("Claim approved id={} report={}", claim.getId(), report.getId());
         return detail(claim, finder);
     }
@@ -147,6 +152,7 @@ public class ClaimService {
         Report report = locked.report();
         requireFinder(report, finder, "Only the finder can reject this claim");
         claim.reject(blankToNull(note), clock.instant());
+        audit.record(finder.id(), "CLAIM_REJECTED", "CLAIM", claim.getId(), "report " + report.getId());
         notifications.notify(claim.getClaimant().getId(), NotificationType.CLAIM_REJECTED,
                 "Your claim for " + report.getTitle() + " was not approved",
                 note == null || note.isBlank() ? "The finder could not verify ownership from your answer." : note,
@@ -164,6 +170,7 @@ public class ClaimService {
         }
         boolean wasApproved = claim.getStatus() == ClaimStatus.APPROVED;
         claim.withdraw(clock.instant());
+        audit.record(claimant.id(), "CLAIM_WITHDRAWN", "CLAIM", claim.getId(), "report " + report.getId());
         if (wasApproved) {
             report.cancelHandover();
         }
@@ -186,6 +193,7 @@ public class ClaimService {
         Report report = locked.report();
         claim.revoke(reason, clock.instant());
         report.cancelHandover();
+        audit.record(moderator.id(), "CLAIM_REVOKED", "CLAIM", claim.getId(), reason);
         String body = "A moderator reversed the approval: " + reason;
         notifications.notify(claim.getClaimant().getId(), NotificationType.MODERATION,
                 "Claim approval reversed for " + report.getTitle(), body, "/claims/" + claim.getId());
@@ -246,6 +254,7 @@ public class ClaimService {
                 "Both of you confirmed the handover. Glad it found its way back!", "/history");
         notifications.notify(report.getOwner().getId(), NotificationType.ITEM_RETURNED, title,
                 "Both of you confirmed the handover. Thank you for returning it!", "/history");
+        audit.record(null, "ITEM_RETURNED", "REPORT", report.getId(), "claim " + claim.getId());
         log.info("Recovery completed claim={} report={}", claim.getId(), report.getId());
     }
 
@@ -269,6 +278,16 @@ public class ClaimService {
     public PageResponse<ClaimSummary> mine(UserPrincipal viewer, int page, int size) {
         return PageResponse.of(claims.findByClaimantId(viewer.id(),
                 PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt", "id"))), c -> summary(c, viewer));
+    }
+
+    /** Moderator view of claims in one status (approved claims are where disputes surface). */
+    @Transactional(readOnly = true)
+    public PageResponse<ClaimSummary> byStatus(ClaimStatus status, int page, int size, UserPrincipal moderator) {
+        if (!moderator.isAdmin()) {
+            throw ApiException.forbidden("Only moderators can list all claims");
+        }
+        return PageResponse.of(claims.findByStatus(status, PageRequest.of(page, size,
+                Sort.by(Sort.Direction.DESC, "updatedAt", "id"))), c -> summary(c, moderator));
     }
 
     /** Loads a claim for its claimant, the item's finder or a moderator; anyone else gets 404. */

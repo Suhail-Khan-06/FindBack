@@ -19,7 +19,7 @@ import org.springframework.test.web.servlet.MockMvc;
 public abstract class IntegrationTest {
 
     /** Every table holding user-generated data; reference data (campus locations) is kept. */
-    private static final String USER_DATA_TABLES = "users, reports, stored_images, notifications, match_suggestions, claims, claim_messages";
+    private static final String USER_DATA_TABLES = "users, reports, stored_images, notifications, match_suggestions, claims, claim_messages, report_flags, audit_events";
 
     @Autowired
     protected MockMvc mvc;

@@ -1,5 +1,6 @@
 package com.findback.report;
 
+import com.findback.audit.AuditService;
 import com.findback.auth.UserPrincipal;
 import com.findback.common.ApiException;
 import com.findback.common.PageResponse;
@@ -17,7 +18,6 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZoneId;
-import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
@@ -46,12 +46,13 @@ public class ReportService {
     private final ImageProcessor imageProcessor;
     private final ImageStorage imageStorage;
     private final ApplicationEventPublisher events;
+    private final AuditService audit;
     private final Clock clock;
     private final ZoneId zone;
 
     public ReportService(ReportRepository reports, ReportSearchRepository search, CampusLocationRepository locations,
             UserRepository users, ImageProcessor imageProcessor, ImageStorage imageStorage,
-            ApplicationEventPublisher events, Clock clock, FindBackProperties properties) {
+            ApplicationEventPublisher events, AuditService audit, Clock clock, FindBackProperties properties) {
         this.reports = reports;
         this.search = search;
         this.locations = locations;
@@ -59,6 +60,7 @@ public class ReportService {
         this.imageProcessor = imageProcessor;
         this.imageStorage = imageStorage;
         this.events = events;
+        this.audit = audit;
         this.clock = clock;
         this.zone = properties.zoneId();
     }
@@ -72,6 +74,7 @@ public class ReportService {
         apply(report, form);
         reports.save(report);
         events.publishEvent(new ReportSavedEvent(report.getId()));
+        audit.record(principal.id(), "REPORT_CREATED", "REPORT", report.getId(), type + " " + report.getCategory());
         log.info("Report created id={} type={} category={}", report.getId(), type, report.getCategory());
         return ReportDtos.detail(report, true, true, true);
     }
@@ -90,6 +93,7 @@ public class ReportService {
     public ReportDetail close(Long id, String note, UserPrincipal principal) {
         Report report = loadOwned(id, principal);
         report.close(blankToNull(note), clock.instant());
+        audit.record(principal.id(), "REPORT_CLOSED", "REPORT", id, null);
         return ReportDtos.detail(report, true, true, true);
     }
 
@@ -222,9 +226,5 @@ public class ReportService {
 
     private static String blankToNull(String value) {
         return value == null || value.isBlank() ? null : value.strip();
-    }
-
-    static Comparator<Report> newestFirst() {
-        return Comparator.comparing(Report::getCreatedAt).reversed().thenComparing(Report::getId);
     }
 }

@@ -65,6 +65,9 @@ findback:
   storage:
     type: ${FINDBACK_STORAGE:local}
     local-dir: ${FINDBACK_UPLOAD_DIR:../.data/uploads}
+  admin:
+    email: ${FINDBACK_ADMIN_EMAIL:}
+    password: ${FINDBACK_ADMIN_PASSWORD:}
   demo:
     seed: ${FINDBACK_DEMO_SEED:false}
     read-only: ${FINDBACK_DEMO_READ_ONLY:false}
