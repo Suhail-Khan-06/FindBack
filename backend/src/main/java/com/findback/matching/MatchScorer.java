@@ -149,7 +149,7 @@ public class MatchScorer {
         double grace = TIME_GRACE_HOURS + (lost.timeKnown() && found.timeKnown() ? 0 : UNKNOWN_TIME_WIDENING_HOURS);
         double excess = Math.max(0.0, hours - grace);
         double score = Math.pow(0.5, excess / settings.timeHalfLifeHours());
-        String when = "Found " + describeDelay(hours) + " after it was lost";
+        String when = hours < 1 ? "Found within an hour of the loss" : "Found " + describeDelay(hours) + " after it was lost";
         if (score >= 0.5) {
             out.matching.add(when);
         } else {
