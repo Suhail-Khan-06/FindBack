@@ -239,6 +239,20 @@ class ReportIntegrationTest extends IntegrationTest {
         }
 
         @Test
+        void photosFollowTheReportsVisibility() throws Exception {
+            Long id = fixtures.lost(asha, form("Red water bottle").category(Category.OTHER)).id();
+            MockMultipartFile file = new MockMultipartFile("file", "b.png", "image/png", png(40, 40));
+            mvc.perform(multipart("/api/reports/{id}/photo", id).file(file).with(as(asha)).with(csrf()))
+                    .andExpect(status().isOk());
+            mvc.perform(get("/api/reports/{id}/photo", id)).andExpect(status().isOk());
+
+            mvc.perform(post("/api/reports/{id}/archive", id).with(as(asha)).with(csrf())).andExpect(status().isOk());
+            mvc.perform(get("/api/reports/{id}/photo", id)).andExpect(status().isNotFound());
+            mvc.perform(get("/api/reports/{id}/photo", id).with(as(ravi))).andExpect(status().isNotFound());
+            mvc.perform(get("/api/reports/{id}/photo", id).with(as(asha))).andExpect(status().isOk());
+        }
+
+        @Test
         void onlyOwnerCanUpload() throws Exception {
             Long id = fixtures.lost(asha, form("Red water bottle").category(Category.OTHER)).id();
             MockMultipartFile file = new MockMultipartFile("file", "b.png", "image/png", png(10, 10));
