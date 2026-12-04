@@ -1,0 +1,380 @@
+{
+ "name": "held-out-hard",
+ "note": "SYNTHETIC, hand-written after the first evaluation to stress vocabulary mismatch, misnamed colours, moved items, late finds and confusable distractors. Evaluated once; the algorithm was not changed afterwards. Not real user data.",
+ "found": [
+  {
+   "id": "H1",
+   "cat": "OTHER",
+   "title": "Umbrella found",
+   "desc": "Dark blue umbrella that won't open automatically, left in the library rack.",
+   "color": "BLUE",
+   "loc": "LIBRARY",
+   "h": 30
+  },
+  {
+   "id": "H2",
+   "cat": "ACCESSORIES",
+   "title": "Ring found in mess",
+   "desc": "Metal ring found near the hand wash area of the mess.",
+   "color": "GREY",
+   "loc": "HOSTEL_MESS",
+   "h": 50
+  },
+  {
+   "id": "H3",
+   "cat": "BAGS",
+   "title": "Sports bag",
+   "desc": "Dark gym bag containing football shoes, kept with security.",
+   "color": "BLACK",
+   "loc": "MAIN_GATE",
+   "h": 80
+  },
+  {
+   "id": "H4",
+   "cat": "ELECTRONICS",
+   "title": "Charger in library",
+   "desc": "Laptop power adapter left plugged in near the window seats.",
+   "brand": "HP",
+   "color": "BLACK",
+   "loc": "LIBRARY",
+   "h": 170
+  },
+  {
+   "id": "H5",
+   "cat": "WALLETS",
+   "title": "Coin purse",
+   "desc": "Maroon coin pouch with a bus pass inside, found on a bus.",
+   "color": "RED",
+   "loc": "BUS_STOP",
+   "h": 150
+  },
+  {
+   "id": "H6",
+   "cat": "ELECTRONICS",
+   "title": "Earbuds",
+   "desc": "White earbuds case with letters written in marker, found in auditorium.",
+   "color": "WHITE",
+   "loc": "AUDITORIUM",
+   "h": 172
+  },
+  {
+   "id": "H7",
+   "cat": "ACCESSORIES",
+   "title": "Spectacles",
+   "desc": "Brown patterned frame spectacles found at the admin office counter.",
+   "color": "BROWN",
+   "loc": "ADMIN_BLOCK",
+   "h": 230
+  },
+  {
+   "id": "H8",
+   "cat": "KEYS",
+   "title": "Key with pom pom",
+   "desc": "Vehicle key with a fluffy pink ball keychain, found near the bus stop.",
+   "color": "PINK",
+   "loc": "BUS_STOP",
+   "h": 240
+  },
+  {
+   "id": "H9",
+   "cat": "BAGS",
+   "title": "Tiffin bag",
+   "desc": "Printed tiffin bag with steel box, found in classroom B-12.",
+   "color": "YELLOW",
+   "loc": "ACADEMIC_B",
+   "h": 262
+  },
+  {
+   "id": "H10",
+   "cat": "BOOKS",
+   "title": "OS book",
+   "desc": "Galvin operating system concepts book left on a desk in the computer lab.",
+   "loc": "LAB_COMPLEX",
+   "h": 330
+  },
+  {
+   "id": "H11",
+   "cat": "CLOTHING",
+   "title": "Sweater on chair",
+   "desc": "White knitted sweater left on a chair at the coffee kiosk.",
+   "color": "WHITE",
+   "loc": "CAFE",
+   "h": 322
+  },
+  {
+   "id": "H12",
+   "cat": "ELECTRONICS",
+   "title": "Calculator found",
+   "desc": "Scientific calculator, screen has a crack, found after the exam.",
+   "color": "BLACK",
+   "loc": "ACADEMIC_A",
+   "h": 352
+  },
+  {
+   "id": "C1",
+   "cat": "OTHER",
+   "title": "Blue umbrella",
+   "desc": "Blue umbrella with white polka dots, found in Academic Block A.",
+   "color": "BLUE",
+   "loc": "ACADEMIC_A",
+   "h": 8
+  },
+  {
+   "id": "C2",
+   "cat": "ACCESSORIES",
+   "title": "Silver chain",
+   "desc": "Thin silver chain with a pendant found in Hostel Block 1.",
+   "color": "SILVER",
+   "loc": "HOSTEL_1",
+   "h": 25
+  },
+  {
+   "id": "C3",
+   "cat": "BAGS",
+   "title": "Black backpack",
+   "desc": "Black Adidas backpack with books found in the football ground.",
+   "brand": "Adidas",
+   "color": "BLACK",
+   "loc": "FOOTBALL_GROUND",
+   "h": 65
+  },
+  {
+   "id": "C4",
+   "cat": "ELECTRONICS",
+   "title": "Phone charger",
+   "desc": "Black phone charger with USB-C cable found in library.",
+   "color": "BLACK",
+   "loc": "LIBRARY",
+   "h": 105
+  },
+  {
+   "id": "C5",
+   "cat": "WALLETS",
+   "title": "Red wallet",
+   "desc": "Red leather wallet with cards found in the canteen.",
+   "color": "RED",
+   "loc": "CANTEEN",
+   "h": 135
+  },
+  {
+   "id": "C6",
+   "cat": "ELECTRONICS",
+   "title": "AirPods Pro",
+   "desc": "Apple AirPods Pro case found in auditorium lobby.",
+   "brand": "Apple",
+   "color": "WHITE",
+   "loc": "AUDITORIUM",
+   "h": 174
+  },
+  {
+   "id": "C7",
+   "cat": "KEYS",
+   "title": "Bike key",
+   "desc": "Honda bike key with black cover found in visitor parking.",
+   "brand": "Honda",
+   "color": "BLACK",
+   "loc": "PARKING",
+   "h": 235
+  },
+  {
+   "id": "C8",
+   "cat": "BOOKS",
+   "title": "Book",
+   "desc": "Computer networks textbook by Forouzan found in library.",
+   "loc": "LIBRARY",
+   "h": 292
+  },
+  {
+   "id": "C9",
+   "cat": "ELECTRONICS",
+   "title": "Casio calculator",
+   "desc": "Casio fx-991EX calculator found in Academic Block B.",
+   "brand": "Casio",
+   "color": "GREY",
+   "loc": "ACADEMIC_B",
+   "h": 351
+  }
+ ],
+ "queries": [
+  {
+   "id": "K1",
+   "relevant": [
+    "H1"
+   ],
+   "cat": "OTHER",
+   "title": "Blue umbrella",
+   "desc": "Navy blue umbrella, automatic open button broken.",
+   "color": "BLUE",
+   "loc": "LIBRARY",
+   "h": 0
+  },
+  {
+   "id": "K2",
+   "relevant": [
+    "H2"
+   ],
+   "cat": "ACCESSORIES",
+   "title": "Silver ring",
+   "desc": "Silver ring with a small engraving.",
+   "color": "SILVER",
+   "loc": "HOSTEL_MESS",
+   "h": 20,
+   "timeKnown": false
+  },
+  {
+   "id": "K3",
+   "relevant": [
+    "H3"
+   ],
+   "cat": "BAGS",
+   "title": "Bag",
+   "desc": "Black Adidas duffel bag with football boots.",
+   "brand": "Adidas",
+   "color": "BLACK",
+   "loc": "FOOTBALL_GROUND",
+   "h": 60
+  },
+  {
+   "id": "K4",
+   "relevant": [
+    "H4"
+   ],
+   "cat": "ELECTRONICS",
+   "title": "Laptop charger",
+   "desc": "HP charger with blue tip, around 1 metre cable.",
+   "brand": "HP",
+   "color": "BLACK",
+   "loc": "LIBRARY",
+   "h": 100
+  },
+  {
+   "id": "K5",
+   "relevant": [
+    "H5"
+   ],
+   "cat": "WALLETS",
+   "title": "Wallet",
+   "desc": "Small red wallet with a few coins and a bus pass.",
+   "color": "RED",
+   "loc": "BUS_STOP",
+   "h": 130
+  },
+  {
+   "id": "K6",
+   "relevant": [
+    "H6"
+   ],
+   "cat": "ELECTRONICS",
+   "title": "AirPods",
+   "desc": "AirPods 2nd gen, the case has my initials RK.",
+   "brand": "Apple",
+   "color": "WHITE",
+   "loc": "AUDITORIUM",
+   "h": 170
+  },
+  {
+   "id": "K7",
+   "relevant": [
+    "H7"
+   ],
+   "cat": "ACCESSORIES",
+   "title": "Glasses",
+   "desc": "Reading glasses with tortoise shell frame.",
+   "color": "BROWN",
+   "loc": "ADMIN_BLOCK",
+   "h": 200
+  },
+  {
+   "id": "K8",
+   "relevant": [
+    "H8"
+   ],
+   "cat": "KEYS",
+   "title": "Scooter key",
+   "desc": "Activa scooter key with a pink pom-pom keychain.",
+   "brand": "Honda",
+   "color": "PINK",
+   "loc": "PARKING",
+   "h": 230
+  },
+  {
+   "id": "K9",
+   "relevant": [
+    "H9"
+   ],
+   "cat": "BAGS",
+   "title": "Lunch bag",
+   "desc": "Insulated lunch bag with a cartoon print.",
+   "color": "MULTICOLOR",
+   "loc": "ACADEMIC_B",
+   "h": 260
+  },
+  {
+   "id": "K10",
+   "relevant": [
+    "H10"
+   ],
+   "cat": "BOOKS",
+   "title": "Textbook",
+   "desc": "Operating Systems by Galvin, has my name on first page.",
+   "loc": "LIBRARY",
+   "h": 290
+  },
+  {
+   "id": "K11",
+   "relevant": [
+    "H11"
+   ],
+   "cat": "CLOTHING",
+   "title": "Sweater",
+   "desc": "Cream coloured woollen sweater.",
+   "color": "BEIGE",
+   "loc": "CAFE",
+   "h": 320
+  },
+  {
+   "id": "K12",
+   "relevant": [
+    "H12"
+   ],
+   "cat": "ELECTRONICS",
+   "title": "Calculator",
+   "desc": "Casio fx-82MS with a cracked display corner.",
+   "brand": "Casio",
+   "color": "GREY",
+   "loc": "ACADEMIC_A",
+   "h": 350
+  },
+  {
+   "id": "KN1",
+   "relevant": [],
+   "cat": "ACCESSORIES",
+   "title": "Gold earring",
+   "desc": "Single gold earring, hoop style.",
+   "color": "GOLD",
+   "loc": "AUDITORIUM",
+   "h": 175
+  },
+  {
+   "id": "KN2",
+   "relevant": [],
+   "cat": "WALLETS",
+   "title": "Black wallet",
+   "desc": "Black wallet with my PAN card.",
+   "color": "BLACK",
+   "loc": "LIBRARY",
+   "h": 128
+  },
+  {
+   "id": "KN3",
+   "relevant": [],
+   "cat": "BAGS",
+   "title": "Green bag",
+   "desc": "Green Skybags backpack.",
+   "brand": "Skybags",
+   "color": "GREEN",
+   "loc": "HOSTEL_1",
+   "h": 255
+  }
+ ]
+}

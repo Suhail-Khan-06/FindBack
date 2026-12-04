@@ -1,0 +1,817 @@
+{
+ "name": "tuning",
+ "note": "SYNTHETIC, hand-written by the developer for FindBack. Used to choose the suggestion threshold. Not real user data.",
+ "found": [
+  {
+   "id": "F1",
+   "cat": "WALLETS",
+   "title": "Wallet found in library",
+   "desc": "Found a black leather wallet on a reading table on the first floor. Has a torn corner and some cards inside.",
+   "color": "BLACK",
+   "loc": "LIBRARY",
+   "h": 5
+  },
+  {
+   "id": "F2",
+   "cat": "ID_CARDS",
+   "title": "ID card with green lanyard",
+   "desc": "Student identity card in a clear plastic holder, green strap attached.",
+   "color": "GREEN",
+   "loc": "ACADEMIC_B",
+   "h": 14
+  },
+  {
+   "id": "F3",
+   "cat": "KEYS",
+   "title": "Keys with football keychain",
+   "desc": "Found 2 silver keys with a mini football key ring on the bench by the ground.",
+   "color": "SILVER",
+   "loc": "FOOTBALL_GROUND",
+   "h": 33
+  },
+  {
+   "id": "F4",
+   "cat": "ELECTRONICS",
+   "title": "Wireless earbuds case",
+   "desc": "White earbuds charging case found under a desk in lab 3. Lid has a scratch.",
+   "color": "WHITE",
+   "loc": "LAB_COMPLEX",
+   "h": 52
+  },
+  {
+   "id": "F5",
+   "cat": "ELECTRONICS",
+   "title": "Laptop adapter",
+   "desc": "Black Dell adapter left plugged in classroom B204.",
+   "brand": "Dell",
+   "color": "BLACK",
+   "loc": "ACADEMIC_B",
+   "h": 74
+  },
+  {
+   "id": "F6",
+   "cat": "BAGS",
+   "title": "Blue bag at canteen",
+   "desc": "A blue Wildcraft rucksack left on a canteen chair. Has a notebook and a red keychain.",
+   "brand": "Wildcraft",
+   "color": "BLUE",
+   "loc": "CANTEEN",
+   "h": 92
+  },
+  {
+   "id": "F7",
+   "cat": "OTHER",
+   "title": "Bottle with planet stickers",
+   "desc": "Steel flask with space and planet stickers found at the badminton court.",
+   "color": "SILVER",
+   "loc": "SPORTS_COMPLEX",
+   "h": 115
+  },
+  {
+   "id": "F8",
+   "cat": "ACCESSORIES",
+   "title": "Glasses in case",
+   "desc": "Spectacles with black frame inside a brown hard case, found at the library entrance.",
+   "color": "BLACK",
+   "loc": "LIBRARY",
+   "h": 140
+  },
+  {
+   "id": "F9",
+   "cat": "ELECTRONICS",
+   "title": "Calculator found",
+   "desc": "Grey Casio fx 991 calculator left in exam hall A-101.",
+   "brand": "Casio",
+   "color": "GREY",
+   "loc": "ACADEMIC_A",
+   "h": 152
+  },
+  {
+   "id": "F10",
+   "cat": "CLOTHING",
+   "title": "Sweatshirt left in auditorium",
+   "desc": "Grey sweatshirt with fest logo on the back, left on a seat after the event.",
+   "color": "GREY",
+   "loc": "AUDITORIUM",
+   "h": 180
+  },
+  {
+   "id": "F11",
+   "cat": "BOOKS",
+   "title": "Algorithms book",
+   "desc": "Introduction to Algorithms (Cormen) book with pencil notes found on library table.",
+   "loc": "LIBRARY",
+   "h": 203
+  },
+  {
+   "id": "F12",
+   "cat": "ELECTRONICS",
+   "title": "Mobile found in mess",
+   "desc": "Black Samsung mobile with cracked screen guard found on a mess table.",
+   "brand": "Samsung",
+   "color": "BLACK",
+   "loc": "HOSTEL_MESS",
+   "h": 221
+  },
+  {
+   "id": "F13",
+   "cat": "OTHER",
+   "title": "Umbrella at security desk",
+   "desc": "Red folding umbrella, wooden handle, handed in at the main gate.",
+   "color": "RED",
+   "loc": "MAIN_GATE",
+   "h": 246
+  },
+  {
+   "id": "F14",
+   "cat": "ACCESSORIES",
+   "title": "Wristwatch found",
+   "desc": "Black watch with leather strap found in the gym changing room.",
+   "color": "BLACK",
+   "loc": "SPORTS_COMPLEX",
+   "h": 268
+  },
+  {
+   "id": "F15",
+   "cat": "ELECTRONICS",
+   "title": "USB stick in lab",
+   "desc": "Red SanDisk pendrive left in a computer in lab 2.",
+   "brand": "SanDisk",
+   "color": "RED",
+   "loc": "LAB_COMPLEX",
+   "h": 281
+  },
+  {
+   "id": "F16",
+   "cat": "KEYS",
+   "title": "Car remote key",
+   "desc": "Maruti Suzuki key with remote and mini torch found in visitor parking.",
+   "brand": "Maruti Suzuki",
+   "color": "BLACK",
+   "loc": "PARKING",
+   "h": 302
+  },
+  {
+   "id": "F17",
+   "cat": "WALLETS",
+   "title": "Pink wallet",
+   "desc": "Pink zip wallet with a cartoon charm on the zipper, found at the coffee kiosk.",
+   "color": "PINK",
+   "loc": "CAFE",
+   "h": 323
+  },
+  {
+   "id": "F18",
+   "cat": "BAGS",
+   "title": "Laptop bag found",
+   "desc": "Black HP laptop sleeve bag with a charger and mouse, was in the corridor since last week.",
+   "brand": "HP",
+   "color": "BLACK",
+   "loc": "ACADEMIC_B",
+   "h": 436
+  },
+  {
+   "id": "F19",
+   "cat": "CLOTHING",
+   "title": "Nike cap",
+   "desc": "Blue baseball cap with Nike logo found near the goal post.",
+   "brand": "Nike",
+   "color": "BLUE",
+   "loc": "FOOTBALL_GROUND",
+   "h": 364
+  },
+  {
+   "id": "F20",
+   "cat": "ELECTRONICS",
+   "title": "Headset in grey pouch",
+   "desc": "Over-ear black headset in a grey carrying pouch, found in hostel common room.",
+   "color": "BLACK",
+   "loc": "HOSTEL_1",
+   "h": 392
+  },
+  {
+   "id": "D1",
+   "cat": "WALLETS",
+   "title": "Brown wallet",
+   "desc": "Brown leather wallet found near the canteen counter, has some coins.",
+   "color": "BROWN",
+   "loc": "CANTEEN",
+   "h": 20
+  },
+  {
+   "id": "D2",
+   "cat": "WALLETS",
+   "title": "Black wallet",
+   "desc": "Black synthetic wallet with a zip, found on the bus.",
+   "color": "BLACK",
+   "loc": "BUS_STOP",
+   "h": 200
+  },
+  {
+   "id": "D3",
+   "cat": "ID_CARDS",
+   "title": "ID card found",
+   "desc": "Staff ID card with a blue lanyard.",
+   "color": "BLUE",
+   "loc": "ADMIN_BLOCK",
+   "h": 30
+  },
+  {
+   "id": "D4",
+   "cat": "KEYS",
+   "title": "Bike key",
+   "desc": "Single Honda bike key with a black rubber cover.",
+   "brand": "Honda",
+   "color": "BLACK",
+   "loc": "PARKING",
+   "h": 31
+  },
+  {
+   "id": "D5",
+   "cat": "ELECTRONICS",
+   "title": "Black earphones",
+   "desc": "Wired black earphones with mic.",
+   "brand": "boAt",
+   "color": "BLACK",
+   "loc": "LIBRARY",
+   "h": 55
+  },
+  {
+   "id": "D6",
+   "cat": "ELECTRONICS",
+   "title": "White earbuds",
+   "desc": "White earbuds found in the auditorium seats.",
+   "brand": "Realme",
+   "color": "WHITE",
+   "loc": "AUDITORIUM",
+   "h": 60
+  },
+  {
+   "id": "D7",
+   "cat": "BAGS",
+   "title": "Black backpack",
+   "desc": "Black Skybags backpack with a water bottle.",
+   "brand": "Skybags",
+   "color": "BLACK",
+   "loc": "CANTEEN",
+   "h": 93
+  },
+  {
+   "id": "D8",
+   "cat": "BAGS",
+   "title": "Navy blue bag",
+   "desc": "Navy sling bag with earphones inside.",
+   "color": "BLUE",
+   "loc": "CAFE",
+   "h": 95
+  },
+  {
+   "id": "D9",
+   "cat": "CLOTHING",
+   "title": "Black jacket",
+   "desc": "Black puffer jacket.",
+   "brand": "Decathlon",
+   "color": "BLACK",
+   "loc": "SPORTS_COMPLEX",
+   "h": 175
+  },
+  {
+   "id": "D10",
+   "cat": "BOOKS",
+   "title": "Notebook",
+   "desc": "Physics notebook with blue cover.",
+   "color": "BLUE",
+   "loc": "ACADEMIC_B",
+   "h": 205
+  },
+  {
+   "id": "D11",
+   "cat": "ELECTRONICS",
+   "title": "iPhone found",
+   "desc": "iPhone in a pink cover.",
+   "brand": "Apple",
+   "color": "PINK",
+   "loc": "HOSTEL_2",
+   "h": 225
+  },
+  {
+   "id": "D12",
+   "cat": "CLOTHING",
+   "title": "Grey cap",
+   "desc": "Grey cap with a small logo.",
+   "brand": "Puma",
+   "color": "GREY",
+   "loc": "SPORTS_COMPLEX",
+   "h": 365
+  },
+  {
+   "id": "F21",
+   "cat": "BAGS",
+   "title": "Bag found near bus stop",
+   "desc": "Silver-grey rucksack with some notebooks, someone left it at the bus shelter.",
+   "color": "SILVER",
+   "loc": "BUS_STOP",
+   "h": 450
+  },
+  {
+   "id": "F22",
+   "cat": "ELECTRONICS",
+   "title": "Headphones in canteen",
+   "desc": "Pair of earphones with a flat blue wire.",
+   "color": "BLUE",
+   "loc": "CANTEEN",
+   "h": 430
+  },
+  {
+   "id": "F23",
+   "cat": "KEYS",
+   "title": "Keys with cartoon tag",
+   "desc": "Small bunch of keys with a Hello Kitty tag found on the path near Block A.",
+   "color": "SILVER",
+   "loc": "ACADEMIC_A",
+   "h": 460
+  },
+  {
+   "id": "F24",
+   "cat": "WALLETS",
+   "title": "Card wallet with ID",
+   "desc": "Small black card holder containing a library card and some bills.",
+   "color": "BLACK",
+   "loc": "LIBRARY",
+   "h": 476
+  },
+  {
+   "id": "F25",
+   "cat": "OTHER",
+   "title": "Bottle found",
+   "desc": "Blue plastic bottle with a white cap left on canteen table.",
+   "color": "BLUE",
+   "loc": "CANTEEN",
+   "h": 600
+  },
+  {
+   "id": "F26",
+   "cat": "CLOTHING",
+   "title": "Jacket in gym",
+   "desc": "Dark windbreaker with Puma logo found in the gym.",
+   "brand": "Puma",
+   "color": "GREY",
+   "loc": "SPORTS_COMPLEX",
+   "h": 530
+  },
+  {
+   "id": "F27",
+   "cat": "ELECTRONICS",
+   "title": "Mobile phone",
+   "desc": "Xiaomi smartphone with broken camera glass found after the concert.",
+   "brand": "Xiaomi",
+   "color": "BLUE",
+   "loc": "AUDITORIUM",
+   "h": 556
+  },
+  {
+   "id": "F28",
+   "cat": "BOOKS",
+   "title": "Maths notes",
+   "desc": "Notebook full of calculus notes, violet cover.",
+   "color": "PURPLE",
+   "loc": "ACADEMIC_B",
+   "h": 600
+  },
+  {
+   "id": "D13",
+   "cat": "ELECTRONICS",
+   "title": "Black earphones",
+   "desc": "Black wired earphones with mic found in canteen.",
+   "color": "BLACK",
+   "loc": "CANTEEN",
+   "h": 425
+  },
+  {
+   "id": "D14",
+   "cat": "OTHER",
+   "title": "Blue bottle",
+   "desc": "Blue steel bottle with dents found in library.",
+   "brand": "Milton",
+   "color": "BLUE",
+   "loc": "LIBRARY",
+   "h": 500
+  },
+  {
+   "id": "D15",
+   "cat": "CLOTHING",
+   "title": "Black jacket",
+   "desc": "Black jacket with hood found at the football ground.",
+   "color": "BLACK",
+   "loc": "FOOTBALL_GROUND",
+   "h": 525
+  },
+  {
+   "id": "D16",
+   "cat": "BOOKS",
+   "title": "Notebook",
+   "desc": "Purple notebook with physics notes.",
+   "color": "PURPLE",
+   "loc": "ACADEMIC_B",
+   "h": 590
+  }
+ ],
+ "queries": [
+  {
+   "id": "L1",
+   "relevant": [
+    "F1"
+   ],
+   "cat": "WALLETS",
+   "title": "Black leather wallet",
+   "desc": "Bi-fold black leather wallet with my college ID and a metro card. Corner is slightly torn.",
+   "brand": "Woodland",
+   "color": "BLACK",
+   "loc": "LIBRARY",
+   "h": 0
+  },
+  {
+   "id": "L2",
+   "relevant": [
+    "F2"
+   ],
+   "cat": "ID_CARDS",
+   "title": "College ID card",
+   "desc": "My student ID card in a transparent holder with a green lanyard.",
+   "color": "GREEN",
+   "loc": "ACADEMIC_A",
+   "h": 10
+  },
+  {
+   "id": "L3",
+   "relevant": [
+    "F3"
+   ],
+   "cat": "KEYS",
+   "title": "Hostel room keys",
+   "desc": "Two keys on a ring with a small football keychain.",
+   "color": "SILVER",
+   "loc": "FOOTBALL_GROUND",
+   "h": 30
+  },
+  {
+   "id": "L4",
+   "relevant": [
+    "F4"
+   ],
+   "cat": "ELECTRONICS",
+   "title": "White AirPods",
+   "desc": "Apple AirPods Pro in a white case, small scratch on the lid.",
+   "brand": "Apple",
+   "color": "WHITE",
+   "loc": "LAB_COMPLEX",
+   "h": 50
+  },
+  {
+   "id": "L5",
+   "relevant": [
+    "F5"
+   ],
+   "cat": "ELECTRONICS",
+   "title": "Dell laptop charger",
+   "desc": "65W Dell charger with a long cable, black.",
+   "brand": "Dell",
+   "color": "BLACK",
+   "loc": "ACADEMIC_B",
+   "h": 70
+  },
+  {
+   "id": "L6",
+   "relevant": [
+    "F6"
+   ],
+   "cat": "BAGS",
+   "title": "Blue Wildcraft backpack",
+   "desc": "Blue backpack with laptop sleeve, physics notebook and a red keychain.",
+   "brand": "Wildcraft",
+   "color": "BLUE",
+   "loc": "CANTEEN",
+   "h": 90
+  },
+  {
+   "id": "L7",
+   "relevant": [
+    "F7"
+   ],
+   "cat": "OTHER",
+   "title": "Steel water bottle",
+   "desc": "Silver Milton steel bottle with stickers of planets.",
+   "brand": "Milton",
+   "color": "SILVER",
+   "loc": "SPORTS_COMPLEX",
+   "h": 110
+  },
+  {
+   "id": "L8",
+   "relevant": [
+    "F8"
+   ],
+   "cat": "ACCESSORIES",
+   "title": "Black spectacles",
+   "desc": "Black frame glasses in a brown case.",
+   "color": "BLACK",
+   "loc": "LIBRARY",
+   "h": 130,
+   "timeKnown": false
+  },
+  {
+   "id": "L9",
+   "relevant": [
+    "F9"
+   ],
+   "cat": "ELECTRONICS",
+   "title": "Casio scientific calculator",
+   "desc": "Casio fx-991ES with name written on the back cover.",
+   "brand": "Casio",
+   "color": "GREY",
+   "loc": "ACADEMIC_A",
+   "h": 150
+  },
+  {
+   "id": "L10",
+   "relevant": [
+    "F10"
+   ],
+   "cat": "CLOTHING",
+   "title": "Grey hoodie",
+   "desc": "Grey hoodie with college fest logo, size M.",
+   "color": "GREY",
+   "loc": "AUDITORIUM",
+   "h": 170
+  },
+  {
+   "id": "L11",
+   "relevant": [
+    "F11"
+   ],
+   "cat": "BOOKS",
+   "title": "Data structures textbook",
+   "desc": "Data Structures by Cormen, has my notes in pencil and a yellow bookmark.",
+   "loc": "LIBRARY",
+   "h": 200
+  },
+  {
+   "id": "L12",
+   "relevant": [
+    "F12"
+   ],
+   "cat": "ELECTRONICS",
+   "title": "Samsung phone",
+   "desc": "Samsung Galaxy M31 in a black case with a cracked screen protector.",
+   "brand": "Samsung",
+   "color": "BLACK",
+   "loc": "HOSTEL_MESS",
+   "h": 220
+  },
+  {
+   "id": "L13",
+   "relevant": [
+    "F13"
+   ],
+   "cat": "OTHER",
+   "title": "Red umbrella",
+   "desc": "Foldable red umbrella with a wooden handle.",
+   "color": "RED",
+   "loc": "MAIN_GATE",
+   "h": 240
+  },
+  {
+   "id": "L14",
+   "relevant": [
+    "F14"
+   ],
+   "cat": "ACCESSORIES",
+   "title": "Fastrack watch",
+   "desc": "Black analog Fastrack watch with a leather strap.",
+   "brand": "Fastrack",
+   "color": "BLACK",
+   "loc": "SPORTS_COMPLEX",
+   "h": 260
+  },
+  {
+   "id": "L15",
+   "relevant": [
+    "F15"
+   ],
+   "cat": "ELECTRONICS",
+   "title": "SanDisk pen drive",
+   "desc": "32GB SanDisk USB drive with a red cap, has my project files.",
+   "brand": "SanDisk",
+   "color": "RED",
+   "loc": "LAB_COMPLEX",
+   "h": 280
+  },
+  {
+   "id": "L16",
+   "relevant": [
+    "F16"
+   ],
+   "cat": "KEYS",
+   "title": "Car key",
+   "desc": "Maruti car key with a black remote and a small torch.",
+   "brand": "Maruti",
+   "color": "BLACK",
+   "loc": "PARKING",
+   "h": 300
+  },
+  {
+   "id": "L17",
+   "relevant": [
+    "F17"
+   ],
+   "cat": "WALLETS",
+   "title": "Pink purse",
+   "desc": "Small pink purse with a cartoon zip pull and some cash.",
+   "color": "PINK",
+   "loc": "CAFE",
+   "h": 320
+  },
+  {
+   "id": "L18",
+   "relevant": [
+    "F18"
+   ],
+   "cat": "BAGS",
+   "title": "Black laptop bag",
+   "desc": "Black HP laptop bag with charger and mouse inside.",
+   "brand": "HP",
+   "color": "BLACK",
+   "loc": "ACADEMIC_A",
+   "h": 340
+  },
+  {
+   "id": "L19",
+   "relevant": [
+    "F19"
+   ],
+   "cat": "CLOTHING",
+   "title": "Blue cap",
+   "desc": "Navy blue Nike cap.",
+   "brand": "Nike",
+   "color": "BLUE",
+   "loc": "FOOTBALL_GROUND",
+   "h": 360
+  },
+  {
+   "id": "L20",
+   "relevant": [
+    "F20"
+   ],
+   "cat": "ELECTRONICS",
+   "title": "Sony headphones",
+   "desc": "Black Sony over-ear headphones, WH-1000XM4, in a grey pouch.",
+   "brand": "Sony",
+   "color": "BLACK",
+   "loc": "HOSTEL_1",
+   "h": 380,
+   "timeKnown": false
+  },
+  {
+   "id": "L21",
+   "relevant": [
+    "F21"
+   ],
+   "cat": "BAGS",
+   "title": "Grey backpack",
+   "desc": "Grey Wildcraft backpack with chemistry notes.",
+   "brand": "Wildcraft",
+   "color": "GREY",
+   "loc": "ACADEMIC_A",
+   "h": 400
+  },
+  {
+   "id": "L22",
+   "relevant": [
+    "F22"
+   ],
+   "cat": "ELECTRONICS",
+   "title": "Earphones",
+   "desc": "Black wired earphones with a blue tangle-free cable.",
+   "brand": "boAt",
+   "color": "BLACK",
+   "loc": "CANTEEN",
+   "h": 420
+  },
+  {
+   "id": "L23",
+   "relevant": [
+    "F23"
+   ],
+   "cat": "KEYS",
+   "title": "Lost my keys",
+   "desc": "Keys somewhere between hostel and library, has a Hello Kitty tag.",
+   "loc": "OTHER",
+   "h": 440,
+   "timeKnown": false
+  },
+  {
+   "id": "L24",
+   "relevant": [
+    "F24"
+   ],
+   "cat": "ID_CARDS",
+   "title": "ID card",
+   "desc": "Library ID card.",
+   "loc": "LIBRARY",
+   "h": 470
+  },
+  {
+   "id": "L25",
+   "relevant": [
+    "F25"
+   ],
+   "cat": "OTHER",
+   "title": "Water bottle",
+   "desc": "Blue Cello plastic bottle, half full.",
+   "brand": "Cello",
+   "color": "BLUE",
+   "loc": "CANTEEN",
+   "h": 490
+  },
+  {
+   "id": "L26",
+   "relevant": [
+    "F26"
+   ],
+   "cat": "CLOTHING",
+   "title": "Black jacket",
+   "desc": "Black Puma windcheater, zip pocket has a metro card.",
+   "brand": "Puma",
+   "color": "BLACK",
+   "loc": "SPORTS_COMPLEX",
+   "h": 520
+  },
+  {
+   "id": "L27",
+   "relevant": [
+    "F27"
+   ],
+   "cat": "ELECTRONICS",
+   "title": "Phone",
+   "desc": "Redmi phone, blue back, cracked camera glass.",
+   "brand": "Redmi",
+   "color": "BLUE",
+   "loc": "AUDITORIUM",
+   "h": 550
+  },
+  {
+   "id": "L28",
+   "relevant": [
+    "F28"
+   ],
+   "cat": "BOOKS",
+   "title": "Notebook",
+   "desc": "Spiral notebook for maths, purple cover.",
+   "color": "PURPLE",
+   "loc": "ACADEMIC_B",
+   "h": 580
+  },
+  {
+   "id": "N1",
+   "relevant": [],
+   "cat": "ACCESSORIES",
+   "title": "Gold ring",
+   "desc": "Thin gold ring with a small stone.",
+   "color": "GOLD",
+   "loc": "HEALTH_CENTRE",
+   "h": 100
+  },
+  {
+   "id": "N2",
+   "relevant": [],
+   "cat": "OTHER",
+   "title": "Green water bottle",
+   "desc": "Green plastic Tupperware bottle.",
+   "brand": "Tupperware",
+   "color": "GREEN",
+   "loc": "CANTEEN",
+   "h": 210
+  },
+  {
+   "id": "N3",
+   "relevant": [],
+   "cat": "WALLETS",
+   "title": "Brown leather wallet",
+   "desc": "Brown wallet with my driving licence.",
+   "color": "BROWN",
+   "loc": "ADMIN_BLOCK",
+   "h": 310
+  },
+  {
+   "id": "N4",
+   "relevant": [],
+   "cat": "ELECTRONICS",
+   "title": "Black earphones",
+   "desc": "JBL wired earphones, black.",
+   "brand": "JBL",
+   "color": "BLACK",
+   "loc": "LIBRARY",
+   "h": 45
+  }
+ ]
+}

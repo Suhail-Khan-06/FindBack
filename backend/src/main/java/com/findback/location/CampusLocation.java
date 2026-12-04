@@ -48,15 +48,18 @@ public class CampusLocation {
     }
 
     public boolean hasCoordinates() {
-        return xMeters != null && yMeters != null;
+        return getXMeters() != null && getYMeters() != null;
     }
 
-    /** Straight-line distance in metres, or null when either place has no coordinates. */
+    /**
+     * Straight-line distance in metres, or null when either place has no coordinates. Uses getters on
+     * {@code other} because it may be a Hibernate proxy whose fields are not initialised.
+     */
     public Double distanceTo(CampusLocation other) {
         if (other == null || !hasCoordinates() || !other.hasCoordinates()) {
             return null;
         }
-        return Math.hypot(xMeters - other.xMeters, yMeters - other.yMeters);
+        return Math.hypot(getXMeters() - other.getXMeters(), getYMeters() - other.getYMeters());
     }
 
     public String getCode() {

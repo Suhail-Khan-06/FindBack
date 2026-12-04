@@ -77,7 +77,7 @@ findback:
     reporting-tolerance-hours: 24
     max-location-distance-meters: 800
     time-half-life-hours: 72
-    min-suggestion-score: 0.45
+    min-suggestion-score: 0.55
     max-suggestions: 10
 
 logging:
