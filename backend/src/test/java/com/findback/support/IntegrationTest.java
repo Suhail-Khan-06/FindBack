@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
@@ -14,10 +15,11 @@ import org.springframework.test.web.servlet.MockMvc;
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+@Import(Fixtures.class)
 public abstract class IntegrationTest {
 
     /** Every table holding user-generated data; reference data (campus locations) is kept. */
-    private static final String USER_DATA_TABLES = "users";
+    private static final String USER_DATA_TABLES = "users, reports, stored_images";
 
     @Autowired
     protected MockMvc mvc;
@@ -27,6 +29,9 @@ public abstract class IntegrationTest {
 
     @Autowired
     private com.findback.auth.AuthRateLimits rateLimits;
+
+    @Autowired
+    protected Fixtures fixtures;
 
     @DynamicPropertySource
     static void database(DynamicPropertyRegistry registry) {

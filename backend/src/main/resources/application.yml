@@ -60,6 +60,8 @@ springdoc:
   paths-to-match: /api/**
 
 findback:
+  # Reports capture a local date/time; this zone converts it to an instant.
+  campus-time-zone: ${FINDBACK_TIME_ZONE:Asia/Kolkata}
   storage:
     type: ${FINDBACK_STORAGE:local}
     local-dir: ${FINDBACK_UPLOAD_DIR:../.data/uploads}

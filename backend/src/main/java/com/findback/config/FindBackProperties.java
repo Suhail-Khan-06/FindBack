@@ -5,7 +5,12 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /** Typed application settings bound from the {@code findback.*} namespace. */
 @ConfigurationProperties(prefix = "findback")
-public record FindBackProperties(Storage storage, Demo demo, Security security, Matching matching) {
+public record FindBackProperties(String campusTimeZone, Storage storage, Demo demo, Security security,
+        Matching matching) {
+
+    public java.time.ZoneId zoneId() {
+        return java.time.ZoneId.of(campusTimeZone == null ? "UTC" : campusTimeZone);
+    }
 
     public record Storage(String type, String localDir) {}
 
