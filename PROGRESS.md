@@ -40,13 +40,24 @@ Ports chosen to avoid clashing with other local projects: PostgreSQL **5433**, b
 - [x] 6. Claims: private verification, row lock + partial unique index, two-party handover, conversation
 - [x] 7. Notifications, moderation (flags, removal, suspension, revoke), audit log, dashboard, history, stats
 - [x] 8. Deterministic demo seed + read-only public demo mode
-- [x] 9. Frontend: all 12 required pages, responsive, accessible, screenshots at desktop and mobile
+- [x] 9. Frontend: all 12 required pages plus the /demo guided tour, responsive, accessible, screenshots at desktop and mobile
 - [x] 10. Tests: backend unit + integration (real PostgreSQL), Vitest/RTL, Playwright specs
 - [x] 11. Benchmarks (10k and 100k reports), V7 browse indexes from benchmark findings, Docker, Compose, CI, docs
 - [ ] Public deployment: blocked on account authorisation (see docs/DEPLOYMENT.md)
 
+## Final verification (2026-12-04)
+
+Backend 118 tests passing (0 skipped). Frontend: lint, typecheck and build clean, 48 tests. Playwright: 14
+passing (the demo specs also passed against a read-only instance). Screenshots of 15 pages at desktop and mobile
+sizes. See FINAL_REPORT.md.
+
 ## Log
 
+- **Guided tour.** Added `/demo`: one click signs in as each fictional demo person and opens the right page.
+  Works in read-only mode.
+- **E2E findings.** After one party confirmed the handover, the waiting message disappeared (fixed, with a
+  regression test). The suite also tripped the per-IP registration limit, which is correct behaviour, so E2E
+  runs lift it via an environment variable.
 - **Benchmarks.** The first run at 100k reports showed unfiltered browse at 77 ms p50: an exact count and a
   sort over all public rows. Added partial browse indexes (V7) and a capped count (`totalIsLowerBound`). Before
   and after numbers are in docs/BENCHMARKS.md.

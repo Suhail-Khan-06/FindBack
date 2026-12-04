@@ -78,6 +78,7 @@ search, partial unique indexes, `SELECT … FOR UPDATE`, CHECK constraints. H2 i
 | `browse.spec.ts` | Search and filter sync with the URL; empty state; public item pages expose no private fields |
 | `moderation.spec.ts` | A user flags a spam listing; the admin removes it; the audit log records it; it disappears from browse; the owner is notified |
 | `mobile.spec.ts` | Bottom navigation and the report flow on a Pixel 7 viewport, with no horizontal overflow |
+| `demo.spec.ts` | The guided tour signs in as each demo person and lands on the right page; the demo banner states the mode; in read-only mode a write returns `403 DEMO_READ_ONLY` |
 
 ## Results (4 December 2026, development machine)
 
@@ -86,7 +87,7 @@ search, partial unique indexes, `SELECT … FOR UPDATE`, CHECK constraints. H2 i
 | Backend `./mvnw verify` (embedded PostgreSQL 17) | **118 tests, 0 failures, 0 errors, 0 skipped**, BUILD SUCCESS |
 | Frontend `npm test` | **48 tests in 7 files, all passed** |
 | Frontend `npm run lint`, `npm run typecheck`, `npm run build` | clean |
-| Playwright (`PW_CHANNEL=chrome`, against the packaged jar) | **12 tests, all passed** (11 desktop + 1 mobile) |
+| Playwright (`PW_CHANNEL=chrome`, against the packaged jar) | **14 tests, all passed** (13 desktop + 1 mobile). `demo.spec.ts` was also run against a read-only demo instance: 2/2 passed. |
 
 The E2E run found two real issues:
 

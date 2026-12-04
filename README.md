@@ -49,8 +49,8 @@ docker compose up --build
 # open http://localhost:8088 and sign in as asha@findback.demo / findback-demo
 ```
 
-Without Docker, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#running-locally). The demo data and a guided
-walkthrough are described in [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md).
+Without Docker, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#running-locally). Then open **/demo** for a guided tour: one click signs you in as each fictional demo person.
+Demo data and scenarios are described in [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md).
 
 API docs: <http://localhost:8088/api/docs> (Swagger UI) · overview in [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md).
 
@@ -69,9 +69,9 @@ One deployable unit: Spring Boot serves the built SPA. The reasoning behind each
 
 | Check | Command | Result |
 |---|---|---|
-| Backend unit + integration (real PostgreSQL) | `cd backend && ./mvnw verify` | see [FINAL_REPORT.md](FINAL_REPORT.md) |
-| Frontend lint, types, tests, build | `cd frontend && npm run lint && npm run typecheck && npm test && npm run build` | see FINAL_REPORT.md |
-| End-to-end (Playwright) | `cd frontend && npx playwright test` | see FINAL_REPORT.md |
+| Backend unit + integration (real PostgreSQL) | `cd backend && ./mvnw verify` | 118 passed, 0 skipped |
+| Frontend lint, types, tests, build | `cd frontend && npm run lint && npm run typecheck && npm test && npm run build` | clean; 48 tests passed |
+| End-to-end (Playwright) | `cd frontend && npx playwright test` | 14 passed |
 | Matching evaluation | `MatchingEvaluationTest` | [docs/results/matching-evaluation.md](docs/results/matching-evaluation.md) |
 | Benchmarks | `PerformanceBenchmarkTest` | [docs/BENCHMARKS.md](docs/BENCHMARKS.md) |
 

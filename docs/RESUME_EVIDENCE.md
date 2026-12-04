@@ -10,7 +10,7 @@ bullet.
 
 1. Built a full-stack lost-and-found platform (Spring Boot 4 + PostgreSQL 17, React 19 + TypeScript) with
    session auth, CSRF, role- and ownership-based access control and private verification claims, backed by
-   **118 backend tests on real PostgreSQL**, 48 frontend tests and Playwright E2E.
+   **118 backend tests on real PostgreSQL**, 48 frontend tests and 14 Playwright E2E tests.
 2. Designed a deterministic, explainable matching engine (weighted text, location, time and attribute scores
    with per-signal reasons). On a held-out synthetic set it ranked the true item first in every query
    (R@1 = 1.00) and within the top 3 on an adversarial set (R@3 = 1.00).

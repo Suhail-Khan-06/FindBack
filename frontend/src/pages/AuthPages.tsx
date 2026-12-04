@@ -84,7 +84,7 @@ function DemoAccounts({ onPick }: { onPick: (email: string) => void }) {
   return (
     <div className="mt-6 rounded-xl border border-dashed bg-card p-4">
       <p className="text-sm font-medium">Demo accounts</p>
-      <p className="mt-0.5 text-[13px] text-muted-foreground">Fictional people. Password for all: <code className="rounded bg-secondary px-1">findback-demo</code></p>
+      <p className="mt-0.5 text-[13px] text-muted-foreground">Fictional people. Password for all: <code className="rounded bg-secondary px-1">findback-demo</code> · <Link className="font-medium text-primary hover:underline" to="/demo">guided tour</Link></p>
       <div className="mt-3 grid grid-cols-2 gap-2">
         {accounts.map(([email, label]) => (
           <button

@@ -48,6 +48,11 @@ All passwords: `findback-demo`. The login page has one-click buttons for the mai
 
 ## Guided walkthrough (about 5 minutes)
 
+**In the app:** open **`/demo`** (linked from the demo banner and the login page). Each of its six stops signs you in
+as the right fictional person and opens the right page. It works in read-only mode too, since sign-in is
+allowed there. The steps below are the same tour, done by hand.
+
+
 1. **Landing → Browse** (signed out). Search "wildcraft", filter to *Found*, open an item. Private details (the
    verification question, contacts) are not shown publicly.
 2. **Sign in as Asha** → *Dashboard*. Her active reports show match counts. Open **Black leather wallet → See

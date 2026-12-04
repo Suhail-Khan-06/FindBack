@@ -162,10 +162,15 @@ function MobileNav() {
 
 function DemoBanner() {
   const config = useMetaConfig()
-  if (!config.data?.demoReadOnly) return null
+  if (!config.data?.demoAccounts && !config.data?.demoReadOnly) return null
   return (
     <div className="bg-foreground px-4 py-2 text-center text-[13px] text-background">
-      Public demo: browsing and sign-in work, but changes are disabled. Run FindBack locally for the full workflow.
+      {config.data?.demoReadOnly
+        ? 'Public demo: browsing and sign-in work, but changes are disabled. Run FindBack locally for the full workflow.'
+        : 'Demo data loaded: everyone and everything here is fictional.'}{' '}
+      {config.data?.demoAccounts && (
+        <Link to="/demo" className="font-medium underline underline-offset-2">Take the guided tour</Link>
+      )}
     </div>
   )
 }

@@ -24,6 +24,7 @@ const DashboardPage = lazy(() => import('@/pages/DashboardPage'))
 const InboxPage = lazy(() => import('@/pages/InboxPage'))
 const HistoryPage = lazy(() => import('@/pages/HistoryPage'))
 const AdminPage = lazy(() => import('@/pages/AdminPage'))
+const DemoTourPage = lazy(() => import('@/pages/DemoTourPage'))
 
 const queryClient = createQueryClient()
 
@@ -59,6 +60,7 @@ export function AppRoutes() {
         <Route path="inbox" element={<Private><InboxPage /></Private>} />
         <Route path="history" element={<Private><HistoryPage /></Private>} />
         <Route path="admin" element={<Private admin><AdminPage /></Private>} />
+        <Route path="demo" element={<Lazy><DemoTourPage /></Lazy>} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
