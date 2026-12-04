@@ -206,6 +206,23 @@ class ReportIntegrationTest extends IntegrationTest {
         void rejectsOversizedPages() throws Exception {
             mvc.perform(get("/api/reports").param("size", "500")).andExpect(status().isBadRequest());
         }
+
+        @Test
+        void broadSearchesStopCountingAtTheCapButNarrowOnesAreExact() throws Exception {
+            jdbc.update("""
+                    INSERT INTO reports (owner_id, type, title, category, description, location_code, occurred_at)
+                    SELECT ?, 'FOUND', 'Bulk umbrella ' || g, 'OTHER', 'Plain umbrella number ' || g, 'CANTEEN',
+                           now() - make_interval(mins => g)
+                      FROM generate_series(1, 1005) g""", ravi.getId());
+            mvc.perform(get("/api/reports").param("type", "FOUND"))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.totalElements").value(ReportSearchRepository.COUNT_CAP))
+                    .andExpect(jsonPath("$.totalIsLowerBound").value(true))
+                    .andExpect(jsonPath("$.content.length()").value(12));
+            mvc.perform(get("/api/reports").param("q", "wallet"))
+                    .andExpect(jsonPath("$.totalElements").value(2))
+                    .andExpect(jsonPath("$.totalIsLowerBound").value(false));
+        }
     }
 
     @Nested

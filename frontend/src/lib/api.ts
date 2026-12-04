@@ -1,6 +1,6 @@
 import type {
   AdminReport, AdminStats, AdminUser, AppNotification, AuditEntry, CampusLocation, ClaimDetail, ClaimStatus,
-  ClaimSummary, Conversation, Dashboard, Flag, FlagReason, FlagStatus, Match, Message, Page, PublicStats, Recovery,
+  ClaimSummary, Conversation, Dashboard, Flag, FlagReason, FlagStatus, Match, Message, Page, PublicStats, SearchPage, Recovery,
   ReportDetail, ReportFormPayload, ReportStatus, ReportSummary, ReportType, SearchSort, Category, User,
 } from './types'
 
@@ -147,7 +147,7 @@ export const api = {
     config: () => get<{ demoReadOnly: boolean; demoAccounts: boolean }>('/api/meta/config'),
   },
   reports: {
-    search: (params: SearchParams) => get<Page<ReportSummary>>('/api/reports', { ...params }),
+    search: (params: SearchParams) => get<SearchPage<ReportSummary>>('/api/reports', { ...params }),
     get: (id: number) => get<ReportDetail>(`/api/reports/${id}`),
     create: (type: ReportType, form: ReportFormPayload) =>
       post<ReportDetail>(`/api/reports/${type === 'LOST' ? 'lost' : 'found'}`, form),

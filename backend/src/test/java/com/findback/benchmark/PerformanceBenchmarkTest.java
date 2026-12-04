@@ -54,6 +54,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 class PerformanceBenchmarkTest extends IntegrationTest {
 
     private static final int REPORTS = 10_000;
+    private static final int SCALED_REPORTS = 100_000;
     private static final int OWNERS = 40;
     private static final int WARMUP = 30;
     private static final int SAMPLES = 300;
@@ -76,15 +77,28 @@ class PerformanceBenchmarkTest extends IntegrationTest {
         for (int i = 0; i < OWNERS; i++) {
             owners.add(fixtures.user("Bench Owner " + (char) ('A' + i % 26) + (char) ('a' + i / 26)));
         }
-        seedReports(owners);
+        seedReports(owners, REPORTS, 20261204L);
         jdbc.execute("ANALYZE");
         double seedSeconds = (System.nanoTime() - seedStart) / 1e9;
 
         header(seedSeconds);
+        out.append("# Phase 1: ").append(String.format(Locale.ROOT, "%,d", REPORTS)).append(" reports\n\n");
         searchBenchmarks();
         httpSearchBenchmark();
         matchingBenchmark(owners);
         queryPlans();
+
+        long scaleStart = System.nanoTime();
+        seedReports(owners, SCALED_REPORTS - REPORTS, 20261205L);
+        jdbc.execute("ANALYZE");
+        out.append("# Phase 2: scaled to ").append(String.format(Locale.ROOT, "%,d", SCALED_REPORTS))
+                .append(" reports\n\nSame generator, different seed; loading the extra rows took ")
+                .append(String.format(Locale.ROOT, "%.1f", (System.nanoTime() - scaleStart) / 1e9)).append(" s.\n\n");
+        searchBenchmarks();
+        matchingBenchmark(owners);
+        queryPlans();
+
+        out.append("# Concurrency\n\n");
         concurrencyBenchmark();
 
         Path file = Path.of("target", "benchmarks", "benchmark-results.md");
@@ -112,14 +126,14 @@ class PerformanceBenchmarkTest extends IntegrationTest {
             "with initials written inside", "in a zip pouch", "with a torn strap", "with a name tag",
             "left near the window", "covered in doodles", "with a broken zip"};
 
-    private void seedReports(List<User> owners) {
-        Random random = new Random(20261204L);
+    private void seedReports(List<User> owners, int count, long seed) {
+        Random random = new Random(seed);
         List<String> locations = jdbc.queryForList(
                 "SELECT code FROM campus_locations WHERE x_meters IS NOT NULL ORDER BY code", String.class);
         Category[] categories = Category.values();
         Instant now = Instant.now();
-        List<Object[]> rows = new ArrayList<>(REPORTS);
-        for (int i = 0; i < REPORTS; i++) {
+        List<Object[]> rows = new ArrayList<>(count);
+        for (int i = 0; i < count; i++) {
             Category category = categories[random.nextInt(categories.length)];
             String[] nouns = NOUNS.get(category);
             String noun = nouns[random.nextInt(nouns.length)];
@@ -163,7 +177,7 @@ class PerformanceBenchmarkTest extends IntegrationTest {
         cases.put("Location + last 14 days", criteria(null, null, null, "LIBRARY", today.minusDays(14), ReportSearchCriteria.Sort.RECENTLY_OCCURRED, 0));
         cases.put("All filters combined", criteria(ReportType.FOUND, "wallet", EnumSet.of(Category.WALLETS), "LIBRARY", today.minusDays(60), ReportSearchCriteria.Sort.RELEVANCE, 0));
 
-        section("Search latency (repository: count + page query, 12 results per page)");
+        section("Search latency (repository: capped count + page query, 12 results per page)");
         table("Query", "Matches", "p50 ms", "p95 ms", "p99 ms", "max ms");
         for (var entry : cases.entrySet()) {
             ReportSearchCriteria c = entry.getValue();
@@ -227,25 +241,39 @@ class PerformanceBenchmarkTest extends IntegrationTest {
 
     private void queryPlans() {
         section("Query plans (EXPLAIN ANALYZE, warm cache)");
-        plan("Keyword search page (GIN full-text index expected)", """
+        out.append("PostgreSQL picks the access path from table statistics; the plans below are what it chose, "
+                + "not forced.\n\n");
+        plan("Keyword search page", """
                 SELECT r.id FROM reports r
                  WHERE r.status IN ('ACTIVE', 'HANDOVER_PENDING') AND r.search_vector @@ to_tsquery('english', 'blue:* & backpack:*')
                  ORDER BY ts_rank(r.search_vector, to_tsquery('english', 'blue:* & backpack:*')) DESC, r.created_at DESC, r.id DESC
                  LIMIT 12""", "ix_reports_search");
-        plan("Browse found items, newest first (composite browse index expected)", """
+        plan("Browse found items, newest first", """
                 SELECT r.id FROM reports r
                  WHERE r.status IN ('ACTIVE', 'HANDOVER_PENDING') AND r.type = 'FOUND'
-                 ORDER BY r.created_at DESC, r.id DESC LIMIT 12""", "ix_reports_browse_created");
-        plan("Unread notification count (partial index expected)", """
-                SELECT count(*) FROM notifications WHERE user_id = 1 AND read_at IS NULL""", "ix_notifications_unread");
+                 ORDER BY r.created_at DESC, r.id DESC LIMIT 12""", "ix_reports_public_type_created");
+        plan("Browse all types, newest first", """
+                SELECT r.id FROM reports r
+                 WHERE r.status IN ('ACTIVE', 'HANDOVER_PENDING')
+                 ORDER BY r.created_at DESC, r.id DESC LIMIT 12""", "ix_reports_public_created");
+        plan("Capped count for a broad query (no keyword)", """
+                SELECT count(*) FROM (SELECT 1 FROM reports r WHERE r.status IN ('ACTIVE', 'HANDOVER_PENDING')
+                 AND r.type = 'FOUND' LIMIT 1001) capped""", "ix_reports_public_type_created");
+        plan("Category filter with date range", """
+                SELECT r.id FROM reports r
+                 WHERE r.status IN ('ACTIVE', 'HANDOVER_PENDING') AND r.category = 'ELECTRONICS' AND r.type = 'LOST'
+                   AND r.occurred_at >= now() - interval '14 days'
+                 ORDER BY r.created_at DESC, r.id DESC LIMIT 12""", "ix_reports_category");
     }
 
-    private void plan(String title, String sql, String expectedIndex) {
+    private void plan(String title, String sql, String designedFor) {
         List<String> lines = jdbc.queryForList("EXPLAIN (ANALYZE, BUFFERS, COSTS OFF) " + sql, String.class);
         String text = String.join("\n", lines);
-        out.append("**").append(title).append("**\n\n```sql\n").append(sql.strip()).append("\n```\n\n```text\n")
-                .append(text).append("\n```\n\n");
-        assertThat(text).as("plan for %s", title).contains(expectedIndex);
+        String path = text.contains(designedFor) ? "uses `" + designedFor + "`"
+                : text.contains("Seq Scan") ? "sequential scan (index `" + designedFor + "` not chosen)"
+                : "other index path";
+        out.append("**").append(title).append("**: ").append(path).append("\n\n```sql\n").append(sql.strip())
+                .append("\n```\n\n```text\n").append(text).append("\n```\n\n");
     }
 
     private void concurrencyBenchmark() throws Exception {
@@ -352,7 +380,7 @@ class PerformanceBenchmarkTest extends IntegrationTest {
                 .append(", max heap ").append(runtime.maxMemory() / (1024 * 1024)).append(" MB |\n")
                 .append("| PostgreSQL | ").append(pg).append(" (").append(System.getenv().getOrDefault("FINDBACK_TEST_DB", "auto"))
                 .append(" test database, same machine) |\n")
-                .append("| Data set | ").append(REPORTS).append(" synthetic reports (seed 20261204), ").append(OWNERS)
+                .append("| Data set | ").append(REPORTS).append(" synthetic reports (seed 20261204), then scaled to ").append(SCALED_REPORTS).append(", ").append(OWNERS)
                 .append(" owners, 9 categories, ~85% active |\n")
                 .append("| Method | ").append(WARMUP).append(" warm-up + ").append(SAMPLES)
                 .append(" timed iterations per case, single thread, System.nanoTime |\n")

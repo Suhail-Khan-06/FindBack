@@ -49,7 +49,7 @@ repository for writes.
 
 ### Request lifecycle
 
-1. `RequestIdFilter` assigns an `X-Request-Id`, which is added to the log MDC and echoed in error responses.
+1. `RequestIdFilter` assigns an `X-Request-Id`, which is added to the log MDC and returned as a response header.
 2. The Spring Security chain:
    - restores the session from the `FINDBACK_SESSION` cookie;
    - validates the CSRF token (cookie and header) on unsafe methods;

@@ -32,4 +32,29 @@ Ports chosen to avoid clashing with other local projects: PostgreSQL **5433**, b
 
 ## Status
 
-- [x] Step 1 — scaffolding
+- [x] 1. Scaffolding, ignore rules, progress log
+- [x] 2. Backend skeleton: Spring Boot 4.1, Flyway, health, OpenAPI, problem-details errors
+- [x] 3. Session auth, BCrypt, CSRF (SPA cookie), login/registration rate limits, roles
+- [x] 4. Reports, campus locations, PostgreSQL full-text search with indexes, photo upload (re-encoded)
+- [x] 5. Matching engine (35/25/20/20, explanations) and synthetic evaluation with held-out sets
+- [x] 6. Claims: private verification, row lock + partial unique index, two-party handover, conversation
+- [x] 7. Notifications, moderation (flags, removal, suspension, revoke), audit log, dashboard, history, stats
+- [x] 8. Deterministic demo seed + read-only public demo mode
+- [x] 9. Frontend: all 12 required pages, responsive, accessible, screenshots at desktop and mobile
+- [x] 10. Tests: backend unit + integration (real PostgreSQL), Vitest/RTL, Playwright specs
+- [x] 11. Benchmarks (10k and 100k reports), V7 browse indexes from benchmark findings, Docker, Compose, CI, docs
+- [ ] Public deployment: blocked on account authorisation (see docs/DEPLOYMENT.md)
+
+## Log
+
+- **Benchmarks.** The first run at 100k reports showed unfiltered browse at 77 ms p50: an exact count and a
+  sort over all public rows. Added partial browse indexes (V7) and a capped count (`totalIsLowerBound`). Before
+  and after numbers are in docs/BENCHMARKS.md.
+- **Benchmark honesty.** At 10k rows PostgreSQL chose sequential scans for keyword search (415 pages, < 5 ms).
+  The benchmark now records the planner's choice instead of asserting an index.
+- **Memory.** The development machine runs with about 1 GB of free RAM. A background app run was stopped by
+  the harness under memory pressure, so heavy steps (Maven, the app, Playwright) run one at a time.
+- **SPA root 404.** The packaged jar returned 404 for `/` while MockMvc passed. Fixed with a view-controller
+  forward; covered by a test.
+- **Console noise.** Anonymous `/api/auth/me` returned 401 on every page load. Added an always-200
+  `/api/auth/session`.

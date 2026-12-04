@@ -49,7 +49,7 @@ public class ReportController {
 
     @GetMapping("/api/reports")
     @Operation(summary = "Search public reports (database-side filtering, sorting and pagination)")
-    public PageResponse<ReportSummary> search(
+    public ReportSearchPage search(
             @RequestParam(required = false) ReportType type,
             @RequestParam(required = false) @Size(max = 100) String q,
             @RequestParam(required = false) Set<Category> category,

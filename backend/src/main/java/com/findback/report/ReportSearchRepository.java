@@ -18,7 +18,11 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class ReportSearchRepository {
 
-    public record IdPage(List<Long> ids, long total) {}
+    /** {@code total} is exact unless {@code totalIsLowerBound}, in which case at least that many rows match. */
+    public record IdPage(List<Long> ids, long total, boolean totalIsLowerBound) {}
+
+    /** Counting stops here: "1,000+ items" is as useful to a person as an exact 84,957, and far cheaper. */
+    public static final int COUNT_CAP = 1000;
 
     private static final int MAX_TERMS = 8;
 
@@ -59,15 +63,27 @@ public class ReportSearchRepository {
         }
         String whereSql = String.join(" AND ", where);
 
-        Long total = jdbc.queryForObject("SELECT count(*) FROM reports r WHERE " + whereSql, params, Long.class);
-        if (total == null || total == 0) {
-            return new IdPage(List.of(), 0);
+        // Keyword matches are bounded by the GIN index, so counting them exactly is cheap. Without a keyword a
+        // query can match most of the table, so the count stops at the cap. (A LIMIT inside the keyword count
+        // made the planner walk the browse index row by row instead: measured 4x slower, see BENCHMARKS.md.)
+        Long counted;
+        if (tsQuery != null) {
+            counted = jdbc.queryForObject("SELECT count(*) FROM reports r WHERE " + whereSql, params, Long.class);
+        } else {
+            params.addValue("countCap", COUNT_CAP + 1);
+            counted = jdbc.queryForObject("SELECT count(*) FROM (SELECT 1 FROM reports r WHERE " + whereSql
+                    + " LIMIT :countCap) capped", params, Long.class);
         }
+        if (counted == null || counted == 0) {
+            return new IdPage(List.of(), 0, false);
+        }
+        boolean lowerBound = tsQuery == null && counted > COUNT_CAP;
+        long total = lowerBound ? COUNT_CAP : counted;
         params.addValue("limit", criteria.size());
         params.addValue("offset", (long) criteria.page() * criteria.size());
         String sql = "SELECT r.id FROM reports r WHERE " + whereSql + " ORDER BY " + orderBy(criteria.sort(), tsQuery)
                 + " LIMIT :limit OFFSET :offset";
-        return new IdPage(jdbc.queryForList(sql, params, Long.class), total);
+        return new IdPage(jdbc.queryForList(sql, params, Long.class), total, lowerBound);
     }
 
     private static String orderBy(ReportSearchCriteria.Sort sort, String tsQuery) {

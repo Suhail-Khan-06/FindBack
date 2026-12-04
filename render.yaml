@@ -1,11 +1,6 @@
-# Render Blueprint (free plan). Requires a Render account linked to the GitHub repository;
-# deploying it is a manual step for the repository owner (see docs/DEPLOYMENT.md).
-databases:
-  - name: findback-db
-    plan: free
-    databaseName: findback
-    user: findback
-
+# Render Blueprint for the free plan (see docs/DEPLOYMENT.md).
+# Deploying it needs a Render account connected to the GitHub repository: a manual step for the owner.
+# The database is external (Neon free tier): Render's own free PostgreSQL expires 30 days after creation.
 services:
   - type: web
     name: findback
@@ -13,15 +8,19 @@ services:
     plan: free
     healthCheckPath: /actuator/health/readiness
     envVars:
-      - key: FINDBACK_DB_URL
-        sync: false   # jdbc:postgresql://<host>:5432/findback — Render gives a postgres:// URL; convert to JDBC form
+      - key: FINDBACK_DB_URL        # jdbc:postgresql://<neon-host>/<db>?sslmode=require
+        sync: false
       - key: FINDBACK_DB_USER
-        fromDatabase: { name: findback-db, property: user }
+        sync: false
       - key: FINDBACK_DB_PASSWORD
-        fromDatabase: { name: findback-db, property: password }
+        sync: false
+      - key: FINDBACK_DB_POOL_SIZE  # small pool for a free database's connection limit
+        value: "5"
       - key: FINDBACK_SECURE_COOKIES
         value: "true"
       - key: FINDBACK_DEMO_SEED
         value: "true"
       - key: FINDBACK_DEMO_READ_ONLY
-        value: "true"   # public demo: browsing and sign-in only
+        value: "true"               # public demo: browse and sign in only
+      - key: JAVA_TOOL_OPTIONS      # 512 MB instance
+        value: "-XX:MaxRAMPercentage=70 -XX:+UseSerialGC -Xss512k -XX:TieredStopAtLevel=1"

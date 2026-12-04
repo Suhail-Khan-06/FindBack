@@ -223,7 +223,9 @@ export function BrowsePage() {
           ) : (
             <>
               <p className="mb-4 text-sm text-muted-foreground">
-                {pluralize(results.data.totalElements, 'item')}
+                {results.data.totalIsLowerBound
+                  ? `${results.data.totalElements.toLocaleString('en-IN')}+ items`
+                  : pluralize(results.data.totalElements, 'item')}
                 {filters.q && <> for “{filters.q}”</>}
               </p>
               <div className={cn('grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 transition-opacity', results.isPlaceholderData && 'opacity-60')}>

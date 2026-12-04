@@ -34,6 +34,11 @@ export interface Page<T> {
   totalPages: number
 }
 
+/** Search results: broad queries stop counting at 1,000 and set `totalIsLowerBound`. */
+export interface SearchPage<T> extends Page<T> {
+  totalIsLowerBound: boolean
+}
+
 export interface CampusLocation {
   code: string
   name: string

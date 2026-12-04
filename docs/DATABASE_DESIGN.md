@@ -1,6 +1,6 @@
 # Database design
 
-PostgreSQL 17. Flyway owns the schema in `backend/src/main/resources/db/migration` (V1–V6), and Hibernate is
+PostgreSQL 17. Flyway owns the schema in `backend/src/main/resources/db/migration` (V1–V7), and Hibernate is
 set to `validate` only, so it never alters tables. All timestamps are `TIMESTAMPTZ` (UTC storage); the campus
 time zone (`Asia/Kolkata`) is applied only when filtering by calendar date and when displaying.
 
@@ -114,7 +114,8 @@ configuration. Because PostgreSQL maintains it on every write, search can never 
 | Index | Serves |
 |---|---|
 | `ix_reports_search` GIN (`search_vector`) | Keyword search: `search_vector @@ to_tsquery(...)`, ranked by `ts_rank` |
-| `ix_reports_browse_created (type, status, created_at DESC, id DESC)` | Browse newest-first with a type filter. The `id` tiebreaker gives stable pagination. |
+| `ix_reports_public_created (created_at DESC, id DESC) WHERE status IN ('ACTIVE','HANDOVER_PENDING')` | Browse all types newest-first: rows come out pre-sorted, so `LIMIT 12` stops after 12 index entries. The `id` tiebreaker gives stable pagination. |
+| `ix_reports_public_type_created (type, created_at DESC, id DESC) WHERE status IN (…)` | The same with a Lost/Found filter (V7 replaced the earlier `(type, status, created_at)` index; see below) |
 | `ix_reports_browse_occurred (type, status, occurred_at DESC)` | "Recently lost/found" sort and date-range filters |
 | `ix_reports_category (category, type, status)` | Category filters and matching candidate generation |
 | `ix_reports_location (location_code)` | Location filter |
@@ -127,9 +128,23 @@ survive, so user input cannot inject tsquery operators, and all values are bound
 captured by the benchmark confirm the GIN, browse and partial indexes are used: see
 [BENCHMARKS.md](BENCHMARKS.md).
 
-Search is two queries: a `count(*)` for the total and an id page (`ORDER BY … LIMIT/OFFSET`). The page's
+Search is two queries: a **capped** count and an id page (`ORDER BY … LIMIT/OFFSET`). The page's
 entities are then loaded with their owners in one `IN (…)` query (entity graph), so there is no per-row owner
 load. Campus locations (18 rows) are resolved through the persistence context, at most once each per request.
+
+### What the benchmark changed (V7)
+
+The first benchmark run at 100,000 reports showed unfiltered browse at 77 ms p50, against 7 ms for keyword
+search. EXPLAIN showed two causes:
+
+1. **Exact `count(*)`** for "N items" had to visit every public row (85k).
+2. With `status IN ('ACTIVE','HANDOVER_PENDING')` (two values), the `(type, status, created_at)` index could not
+   return rows in `created_at` order, so PostgreSQL fetched all 42k matching found reports and top-N sorted them.
+
+The fixes: partial indexes whose predicate *is* the browse filter, so rows come out already sorted, and a count
+that stops at 1,000 (`SELECT count(*) FROM (SELECT 1 … LIMIT 1001)`). The API reports
+`totalIsLowerBound: true` and the UI shows "1,000+ items". Narrow searches still get exact counts. Before and
+after numbers are in [BENCHMARKS.md](BENCHMARKS.md).
 
 ## Migrations
 
@@ -141,5 +156,6 @@ load. Campus locations (18 rows) are resolved through the persistence context, a
 | V4 | `notifications`, `match_suggestions` |
 | V5 | `claims`, `claim_messages`, integrity indexes |
 | V6 | `report_flags`, `audit_events` |
+| V7 | Partial browse indexes; drops the superseded `ix_reports_browse_created` |
 
 Migrations are append-only. A change to a released schema is a new `V7__…` file, never an edit.

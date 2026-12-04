@@ -153,13 +153,13 @@ public class ReportService {
     }
 
     @Transactional(readOnly = true)
-    public PageResponse<ReportSummary> search(ReportSearchCriteria criteria) {
+    public ReportSearchPage search(ReportSearchCriteria criteria) {
         ReportSearchRepository.IdPage page = search.search(criteria, zone);
         Map<Long, Report> byId = reports.findAllWithOwnerByIdIn(page.ids()).stream()
                 .collect(Collectors.toMap(Report::getId, Function.identity()));
         List<ReportSummary> content = page.ids().stream().map(byId::get).filter(r -> r != null)
                 .map(ReportDtos::summary).toList();
-        return PageResponse.of(content, criteria.page(), criteria.size(), page.total());
+        return ReportSearchPage.of(content, criteria.page(), criteria.size(), page.total(), page.totalIsLowerBound());
     }
 
     @Transactional(readOnly = true)
