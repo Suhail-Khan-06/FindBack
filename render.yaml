@@ -1,0 +1,27 @@
+# Render Blueprint (free plan). Requires a Render account linked to the GitHub repository;
+# deploying it is a manual step for the repository owner (see docs/DEPLOYMENT.md).
+databases:
+  - name: findback-db
+    plan: free
+    databaseName: findback
+    user: findback
+
+services:
+  - type: web
+    name: findback
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health/readiness
+    envVars:
+      - key: FINDBACK_DB_URL
+        sync: false   # jdbc:postgresql://<host>:5432/findback — Render gives a postgres:// URL; convert to JDBC form
+      - key: FINDBACK_DB_USER
+        fromDatabase: { name: findback-db, property: user }
+      - key: FINDBACK_DB_PASSWORD
+        fromDatabase: { name: findback-db, property: password }
+      - key: FINDBACK_SECURE_COOKIES
+        value: "true"
+      - key: FINDBACK_DEMO_SEED
+        value: "true"
+      - key: FINDBACK_DEMO_READ_ONLY
+        value: "true"   # public demo: browsing and sign-in only

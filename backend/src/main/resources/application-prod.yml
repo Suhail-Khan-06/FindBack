@@ -3,7 +3,7 @@ server:
   servlet:
     session:
       cookie:
-        secure: true
+        secure: ${FINDBACK_SECURE_COOKIES:true}
 findback:
   storage:
     type: ${FINDBACK_STORAGE:database}

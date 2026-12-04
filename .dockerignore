@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/target
+.git
+.tools
+.data
+uploads
+docs
+frontend/test-results
+frontend/playwright-report
+*.log
+.env*

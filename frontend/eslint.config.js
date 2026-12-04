@@ -18,6 +18,10 @@ export default tseslint.config(
     },
   },
   {
+    files: ['src/test/**/*.tsx', 'src/**/*.test.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
+  {
     files: ['src/components/ui/**/*.tsx'],
     rules: { 'react-refresh/only-export-components': 'off' },
   },
