@@ -31,6 +31,8 @@ services:
       FINDBACK_SECURE_COOKIES: "false"
       FINDBACK_DEMO_SEED: "true"
       FINDBACK_DEMO_READ_ONLY: "false"
+      # Uncomment to run the Playwright suite against this stack (it registers many users from one IP):
+      # FINDBACK_SECURITY_REGISTRATIONSPERIPPERHOUR: "1000"
 
 volumes:
   db-data:

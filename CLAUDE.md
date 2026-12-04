@@ -21,7 +21,7 @@ Guidance for AI assistants and new contributors. Read `docs/ARCHITECTURE.md` fir
 # frontend (from frontend/)
 npm run dev          # :5178, proxies /api to :8088
 npm run lint && npm run typecheck && npm test && npm run build
-npx playwright test  # needs the app running on :8088 with FINDBACK_DEMO_SEED=true (PW_CHANNEL=chrome to use local Chrome)
+npx playwright test  # app on :8088 with FINDBACK_DEMO_SEED=true and FINDBACK_SECURITY_REGISTRATIONSPERIPPERHOUR=1000 (PW_CHANNEL=chrome for local Chrome)
 ```
 
 On Windows Git Bash `java` may not be on PATH: use `"$JAVA_HOME/bin/java"`.

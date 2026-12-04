@@ -4,6 +4,8 @@ import { defineConfig, devices } from '@playwright/test'
  * End-to-end tests run against a real FindBack (Spring Boot serving the built app + PostgreSQL with the
  * demo seed). Start it first, e.g. `docker compose up --build`, or see docs/TESTING.md for the no-Docker
  * route. Each test registers its own users, so the suite can be re-run against the same database.
+ * The app limits registrations to 10 per IP per hour, so start it with
+ * FINDBACK_SECURITY_REGISTRATIONSPERIPPERHOUR=1000 for E2E runs (CI does).
  */
 const channel = process.env.PW_CHANNEL // e.g. "chrome" to use an installed Chrome instead of a download
 

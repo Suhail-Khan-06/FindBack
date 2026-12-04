@@ -71,7 +71,9 @@ function Actions({ claim, onUpdate }: { claim: ClaimDetail; onUpdate: (c: ClaimD
   const a = claim.actions
   const isFinder = claim.viewerRole === 'FINDER'
   const myConfirmation = isFinder ? claim.handover.finderConfirmed : claim.handover.claimantConfirmed
-  if (!a.canApprove && !a.canReject && !a.canWithdraw && !a.canConfirmHandover) return null
+  // After confirming, the server offers no more actions; the panel must still say what happens next.
+  const waitingForOther = claim.status === 'APPROVED' && myConfirmation && !claim.handover.completedAt
+  if (!a.canApprove && !a.canReject && !a.canWithdraw && !a.canConfirmHandover && !waitingForOther) return null
   return (
     <Card className="border-primary/25">
       <CardContent className="space-y-3 pt-5">
@@ -80,7 +82,7 @@ function Actions({ claim, onUpdate }: { claim: ClaimDetail; onUpdate: (c: ClaimD
             Compare the answer with what you know about the item. If you’re unsure, ask a follow-up question in the conversation first.
           </p>
         )}
-        {a.canConfirmHandover && (
+        {(a.canConfirmHandover || waitingForOther) && (
           <p className="text-sm">
             {myConfirmation
               ? 'You confirmed the handover. Waiting for the other person to confirm.'

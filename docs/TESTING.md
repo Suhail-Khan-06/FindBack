@@ -22,7 +22,7 @@ cd backend && ./mvnw verify
 # Frontend
 cd frontend && npm run lint && npm run typecheck && npm test && npm run build
 
-# E2E: start the app with demo data first (docker compose up --build, or see DEPLOYMENT.md), then
+# E2E: start the app with demo data and FINDBACK_SECURITY_REGISTRATIONSPERIPPERHOUR=1000 (see Results below), then
 cd frontend && npx playwright install chromium && npx playwright test
 #   use an installed Chrome instead of a download:  PW_CHANNEL=chrome npx playwright test
 #   another host:                                   E2E_BASE_URL=http://host:port npx playwright test
@@ -66,7 +66,7 @@ search, partial unique indexes, `SELECT … FOR UPDATE`, CHECK constraints. H2 i
 | `pages/AuthPages.test.tsx` | Client-side validation; server messages; server field errors mapped to inputs; only safe `next` redirects |
 | `pages/ReportFormPage.test.tsx` | Found reports require a question; phone numbers flagged before submit; normalised payload, then redirect to matches |
 | `pages/MatchesPage.test.tsx` | Ranked candidates with score, tier and explanation; "This is mine" links the lost report; explained empty state |
-| `pages/ClaimPage.test.tsx` | Finder must confirm before approving (never automatic); claimant sees only allowed actions; RETURNED shown only after both confirmations |
+| `pages/ClaimPage.test.tsx` | Finder must confirm before approving (never automatic); claimant sees only allowed actions; a party who already confirmed is told the other side still has to (a bug found by E2E); RETURNED shown only after both confirmations |
 | `components/RequireAuth.test.tsx` | Redirect to login with `next`; regular users kept out of moderation; content rendered for the right role |
 
 ### End-to-end (Playwright)
@@ -79,9 +79,23 @@ search, partial unique indexes, `SELECT … FOR UPDATE`, CHECK constraints. H2 i
 | `moderation.spec.ts` | A user flags a spam listing; the admin removes it; the audit log records it; it disappears from browse; the owner is notified |
 | `mobile.spec.ts` | Bottom navigation and the report flow on a Pixel 7 viewport, with no horizontal overflow |
 
-## Results
+## Results (4 December 2026, development machine)
 
-See [../PROGRESS.md](../PROGRESS.md) and [../FINAL_REPORT.md](../FINAL_REPORT.md) for the latest counts. No test is
+| Suite | Result |
+|---|---|
+| Backend `./mvnw verify` (embedded PostgreSQL 17) | **118 tests, 0 failures, 0 errors, 0 skipped**, BUILD SUCCESS |
+| Frontend `npm test` | **48 tests in 7 files, all passed** |
+| Frontend `npm run lint`, `npm run typecheck`, `npm run build` | clean |
+| Playwright (`PW_CHANNEL=chrome`, against the packaged jar) | **12 tests, all passed** (11 desktop + 1 mobile) |
+
+The E2E run found two real issues:
+
+1. Once a party had confirmed the handover, the action panel vanished and nobody was told the other side still
+   had to confirm. Fixed in `ClaimPage.tsx`, with a regression unit test.
+2. The suite tripped the app's own limit of 10 registrations per IP per hour. That is correct product
+   behaviour, so E2E runs start the app with `FINDBACK_SECURITY_REGISTRATIONSPERIPPERHOUR=1000` (set in CI).
+
+See also [../FINAL_REPORT.md](../FINAL_REPORT.md). No test is
 skipped or disabled: `-DexcludedTestGroups=benchmark` only keeps the slow benchmark out of the default build,
 and it is run and reported separately.
 

@@ -42,6 +42,18 @@ describe('ClaimPage', () => {
     expect(screen.getByText('Your answer')).toBeInTheDocument()
   })
 
+  it('tells a party who already confirmed that the other side still has to', async () => {
+    mockApi(routes(claim({
+      status: 'APPROVED', viewerRole: 'FINDER',
+      handover: { finderConfirmed: true, claimantConfirmed: false, completedAt: null },
+      actions: { canApprove: false, canReject: false, canWithdraw: false, canConfirmHandover: false, canMessage: true },
+    })))
+    renderAt(<ClaimPage />, { route: '/claims/5', path: '/claims/:id' })
+    expect(await screen.findByText(/Waiting for the other person to confirm/)).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Confirm handover/ })).not.toBeInTheDocument()
+    expect(screen.queryByText(/Both sides confirmed the handover/)).not.toBeInTheDocument()
+  })
+
   it('marks the item returned only once both sides confirmed', async () => {
     mockApi(routes(claim({
       status: 'APPROVED', viewerRole: 'CLAIMANT',

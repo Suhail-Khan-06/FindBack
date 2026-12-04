@@ -41,7 +41,7 @@ test('a lost item is matched, verified, handed over and marked returned', async 
   await expect(finder.getByText('Approved').first()).toBeVisible()
 
   // They coordinate privately.
-  await finder.getByLabel('Message').fill('Meet at the library desk at 4?')
+  await finder.getByRole('textbox', { name: 'Message' }).fill('Meet at the library desk at 4?')
   await finder.getByRole('button', { name: 'Send message' }).click()
   await owner.reload()
   await expect(owner.getByText('Meet at the library desk at 4?')).toBeVisible()

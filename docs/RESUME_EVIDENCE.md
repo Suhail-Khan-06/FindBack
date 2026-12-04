@@ -10,7 +10,7 @@ bullet.
 
 1. Built a full-stack lost-and-found platform (Spring Boot 4 + PostgreSQL 17, React 19 + TypeScript) with
    session auth, CSRF, role- and ownership-based access control and private verification claims, backed by
-   **{{BACKEND_TESTS}} backend tests on real PostgreSQL**, {{FRONTEND_TESTS}} frontend tests and Playwright E2E.
+   **118 backend tests on real PostgreSQL**, 48 frontend tests and Playwright E2E.
 2. Designed a deterministic, explainable matching engine (weighted text, location, time and attribute scores
    with per-signal reasons). On a held-out synthetic set it ranked the true item first in every query
    (R@1 = 1.00) and within the top 3 on an adversarial set (R@3 = 1.00).
@@ -87,8 +87,8 @@ what the measurements showed."
 | Claim | Evidence |
 |---|---|
 | Backend tests run on real PostgreSQL | `support/TestDatabase.java`; CI job `backend` with `FINDBACK_TEST_DB=docker` |
-| {{BACKEND_TESTS}} backend tests pass | `./mvnw verify` output in FINAL_REPORT.md |
-| {{FRONTEND_TESTS}} frontend tests pass | `npm test` output in FINAL_REPORT.md |
+| 118 backend tests pass | `./mvnw verify` output in FINAL_REPORT.md |
+| 48 frontend tests pass | `npm test` output in FINAL_REPORT.md |
 | E2E coverage of the full recovery journey | `frontend/e2e/recovery.spec.ts`; run result in FINAL_REPORT.md |
 | Held-out R@1 = 1.00, hard-set R@3 = 1.00 | `docs/results/matching-evaluation.md`, `MatchingEvaluationTest` |
 | Exactly one approval under contention | `ClaimConcurrencyTest`; benchmark "Concurrent approval" table in `docs/BENCHMARKS.md` |

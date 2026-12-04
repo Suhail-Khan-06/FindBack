@@ -99,6 +99,8 @@ jobs:
           FINDBACK_DB_USER: findback
           FINDBACK_DB_PASSWORD: findback
           FINDBACK_DEMO_SEED: 'true'
+          # Every E2E test registers fresh users from one IP; lift the per-IP registration limit for this run only.
+          FINDBACK_SECURITY_REGISTRATIONSPERIPPERHOUR: '1000'
         run: |
           nohup java -jar backend/target/findback.jar > app.log 2>&1 &
           for i in $(seq 1 60); do curl -sf http://localhost:8088/actuator/health/readiness && break; sleep 2; done
