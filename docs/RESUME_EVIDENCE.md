@@ -97,4 +97,4 @@ what the measurements showed."
 | Private data never public | `ReportDtos`; `claimDetailsAndAnswersArePrivateToTheParties`; E2E `browse.spec.ts` |
 | Upload hardening | `ImageProcessor`; `uploadReencodesImageAndServesIt`, `rejectsFilesThatAreNotRealImages` |
 | CSRF, RBAC, headers | `SecurityConfig`; `AuthIntegrationTest`; `ModerationIntegrationTest`; E2E `security.spec.ts` |
-| CI pipeline | `.github/workflows/ci.yml` (it has not run on GitHub yet because the repository is not pushed; say "configured", not "green") |
+| CI pipeline | `.github/workflows/ci.yml`; green on GitHub Actions, including the Docker build and 14/14 E2E |

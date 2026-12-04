@@ -7,9 +7,9 @@ database**. No other infrastructure is needed.
 
 | Target | Status |
 |---|---|
-| Local, Docker Compose | Ready: `docker compose up --build`. Not executed on the development machine because Docker is not installed there; the image build runs in CI (`docker` job). |
+| Local, Docker Compose | Ready: `docker compose up --build`. Not run on the development machine (no Docker there). The image itself builds green in GitHub Actions. |
 | Local, no Docker | Verified on Windows 11 with a project-local PostgreSQL 17 (`scripts/local-postgres.ps1`) and `java -jar`. Used for all manual and E2E testing. |
-| Public demo (free hosting) | **Not deployed: blocked on account authorisation.** Every free host requires the owner to sign up, connect a GitHub repository and accept terms. Pushing to a remote also needs the owner's confirmation of the destination. The configuration is ready (`render.yaml`, `Dockerfile`); the steps are below. |
+| Public demo (free hosting) | **Waiting on the owner's accounts.** The code is on GitHub (`Suhail-Khan-06/FindBack`); Neon and Render sign-ups are the remaining manual steps below. |
 
 ## Free hosting investigation (checked December 2026)
 

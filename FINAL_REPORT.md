@@ -32,8 +32,8 @@ repository, and pushing to a remote needs the owner's confirmation. The configur
 | Benchmark (`PerformanceBenchmarkTest`, on demand) | Completed; results in `docs/BENCHMARKS.md` and `docs/results/` |
 | Concurrent approvals (8 threads × 30 rounds) | 30/30 rounds with exactly one approval, 0 anomalies |
 | Browser inspection | 15 pages × desktop (1440×900) + mobile (390×844) captured in `docs/screenshots/`; no console errors |
-| Docker image / Compose | **Not executed**: Docker is not installed on this machine. The image build is a CI job. |
-| GitHub Actions | **Configured, not run**: the repository has not been pushed. |
+| Docker image | Built successfully in GitHub Actions (not locally: Docker is not installed on this machine). Compose itself has not been run. |
+| GitHub Actions | **All 4 jobs green** on `main` ([run](https://github.com/Suhail-Khan-06/FindBack/actions/runs/47379113563)): backend 1m, frontend 30s, Docker build 2m21s, E2E 14/14 passed. The first run failed because `mvnw` lacked the executable bit (committed from Windows); fixed in one commit. |
 
 Nothing was skipped or disabled to get these results. The benchmark tag is excluded from the default build only
 because of its run time, and it was run separately.
@@ -82,8 +82,8 @@ because of its run time, and it was run separately.
 
 ## Deviations and limitations (honest list)
 
-- **Not deployed publicly** (account authorisation needed). Docker was not available locally, so the
-  container itself is unverified here; CI builds it.
+- **Not deployed publicly yet**: it needs the owner's Neon and Render accounts. The image builds in CI, but no
+  container has been run outside CI.
 - **Matching evaluation is synthetic and small** (25 + 15 held-out queries, written by the same author as the
   rules). It shows the rules behave as designed, not real-world accuracy.
 - **Rate limits are in memory** (single instance). There is no email verification or password reset (it needs
@@ -97,8 +97,7 @@ because of its run time, and it was run separately.
 
 ## How to continue
 
-1. Review the code. When ready, tell me the GitHub destination to push to (I did not push anywhere). CI runs
-   on the first push.
+1. Done: pushed to https://github.com/Suhail-Khan-06/FindBack, and CI is green.
 2. Deploy the public demo by following `docs/DEPLOYMENT.md` (Neon + Render, read-only demo mode).
 3. Optional next features: email verification, Spring Session JDBC for multiple instances, a tighter matching
    prefilter, image similarity.
