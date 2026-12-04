@@ -1,0 +1,10 @@
+findback:
+  storage:
+    type: database
+logging:
+  level:
+    com.findback: WARN
+    org.springframework: WARN
+    org.hibernate: WARN
+    org.testcontainers: WARN
+    io.zonky: WARN

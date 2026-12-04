@@ -1,0 +1,83 @@
+spring:
+  application:
+    name: findback
+  datasource:
+    url: ${FINDBACK_DB_URL:jdbc:postgresql://localhost:5433/findback}
+    username: ${FINDBACK_DB_USER:findback}
+    password: ${FINDBACK_DB_PASSWORD:findback}
+    hikari:
+      maximum-pool-size: ${FINDBACK_DB_POOL_SIZE:10}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: ${PORT:8088}
+  forward-headers-strategy: framework
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+  servlet:
+    session:
+      timeout: 12h
+      cookie:
+        name: FINDBACK_SESSION
+        http-only: true
+        same-site: lax
+        secure: ${FINDBACK_SECURE_COOKIES:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+springdoc:
+  api-docs:
+    path: /api/openapi
+  swagger-ui:
+    path: /api/docs
+  paths-to-match: /api/**
+
+findback:
+  storage:
+    type: ${FINDBACK_STORAGE:local}
+    local-dir: ${FINDBACK_UPLOAD_DIR:../.data/uploads}
+  demo:
+    seed: ${FINDBACK_DEMO_SEED:false}
+    read-only: ${FINDBACK_DEMO_READ_ONLY:false}
+  security:
+    login-max-failures: 5
+    login-window: 15m
+    registrations-per-ip-per-hour: 10
+  matching:
+    max-days-after-loss: 30
+    reporting-tolerance-hours: 24
+    max-location-distance-meters: 800
+    time-half-life-hours: 72
+    min-suggestion-score: 0.45
+    max-suggestions: 10
+
+logging:
+  level:
+    com.findback: INFO

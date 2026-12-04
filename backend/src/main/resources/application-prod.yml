@@ -1,0 +1,13 @@
+# Production profile: secure cookies, structured (ECS JSON) console logs, database-backed images.
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true
+findback:
+  storage:
+    type: ${FINDBACK_STORAGE:database}
+logging:
+  structured:
+    format:
+      console: ecs
