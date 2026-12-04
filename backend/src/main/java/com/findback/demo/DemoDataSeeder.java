@@ -177,7 +177,7 @@ public class DemoDataSeeder implements ApplicationRunner {
 
         // Scenario 6: a suspicious listing flagged by the community for moderators.
         Long spam = found(vikram, "Phones available cheap", Category.ELECTRONICS, null, null,
-                "Found many phones, selling them at low prices. Message me for details.", "OTHER", 1, 20, 0,
+                "Found many phones, selling them at low prices. Message me for details.", "OTHER", 5, 20, 0,
                 "Which phone do you want?", null);
         moderation.flag(spam, FlagReason.SPAM, "This is an advert, not a found item.", asha);
         moderation.flag(spam, FlagReason.SUSPICIOUS, "Selling 'found' phones is not allowed.", meera);

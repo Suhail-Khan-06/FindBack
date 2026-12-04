@@ -296,7 +296,7 @@ export function ItemDetailPage() {
         <Link to={isOwner ? '/dashboard' : '/browse'}><ArrowLeft />{isOwner ? 'Dashboard' : 'Browse'}</Link>
       </Button>
       <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr]">
-        <div className="overflow-hidden rounded-2xl border bg-card">
+        <div className="self-start overflow-hidden rounded-2xl border bg-card">
           <ItemImage
             photoUrl={r.photoUrl}
             category={r.category}

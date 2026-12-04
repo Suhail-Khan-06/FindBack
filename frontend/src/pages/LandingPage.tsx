@@ -68,7 +68,7 @@ function MatchPreview() {
               <p className="text-sm font-semibold">Blue backpack, canteen</p>
             </div>
           </div>
-          <span className="rounded-full bg-found-soft px-2.5 py-1 text-xs font-semibold text-found-ink">Strong match</span>
+          <span className="shrink-0 rounded-full bg-found-soft px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-found-ink">Strong match</span>
         </div>
         <div className="mt-4 space-y-2.5">
           {rows.map(([label, value]) => (
@@ -99,7 +99,7 @@ function LiveStats() {
   return (
     <dl className="mt-10 grid max-w-lg grid-cols-3 gap-6">
       {items.map(([label, value]) => (
-        <div key={label}>
+        <div key={label} className="flex flex-col">
           <dt className="text-[13px] leading-snug text-muted-foreground">{label}</dt>
           <dd className="order-first font-display text-2xl font-semibold tabular-nums sm:text-3xl">
             {value ?? <span className="inline-block h-7 w-10 animate-pulse rounded bg-secondary align-middle" />}

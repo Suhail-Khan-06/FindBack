@@ -30,10 +30,9 @@ class WebAndMetaIntegrationTest extends IntegrationTest {
 
     @Test
     void rootForwardsToTheAppShell() throws Exception {
-        // Spring Boot's welcome-page mapping forwards "/" to index.html (a real container then renders it).
-        var result = mvc.perform(get("/")).andExpect(status().isOk()).andReturn();
-        assertThat(result.getResponse().getContentAsString() + result.getResponse().getForwardedUrl())
-                .containsAnyOf("TEST-SPA", "index.html");
+        // MockMvc does not follow forwards; a real container renders /index.html for this forward.
+        mvc.perform(get("/")).andExpect(status().isOk())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.forwardedUrl("/index.html"));
     }
 
     @Test

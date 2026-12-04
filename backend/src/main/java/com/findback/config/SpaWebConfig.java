@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.Resource;
 import org.springframework.http.CacheControl;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.resource.PathResourceResolver;
 
@@ -25,6 +26,12 @@ public class SpaWebConfig implements WebMvcConfigurer {
 
     public SpaWebConfig(@Value("${findback.web.static-locations:classpath:/static/}") String[] locations) {
         this.locations = locations;
+    }
+
+    /** The resource handler ignores an empty path, so the root URL is forwarded to the app shell explicitly. */
+    @Override
+    public void addViewControllers(ViewControllerRegistry registry) {
+        registry.addViewController("/").setViewName("forward:/index.html");
     }
 
     @Override
