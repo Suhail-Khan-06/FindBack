@@ -26,6 +26,12 @@ class DemoDataSeederTest extends IntegrationTest {
         assertThat(count("select count(*) from report_flags where status = 'OPEN'")).isEqualTo(2);
         assertThat(count("select count(*) from match_suggestions")).isGreaterThanOrEqualTo(4);
         assertThat(count("select count(*) from reports where created_at > now()")).isZero();
+        // The completed key recovery is replayed as happening a day after the keys were handed in.
+        assertThat(count("""
+                select round(extract(epoch from c.completed_at - r.created_at) / 3600)
+                  from claims c join reports r on r.id = c.report_id where c.completed_at is not null""")).isEqualTo(26);
+        assertThat(count("select count(*) from claim_messages m join claims c on c.id = m.claim_id"
+                + " where c.completed_at is not null and m.created_at > c.completed_at")).isZero();
     }
 
     private long count(String sql) {

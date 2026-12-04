@@ -53,6 +53,18 @@ public class AuthController {
         return authService.login(request, http, response);
     }
 
+    public record SessionState(boolean authenticated, UserDto user) {}
+
+    @GetMapping("/session")
+    @Operation(summary = "Current session state; always 200, so the web app can check sign-in without a 401")
+    public SessionState session(@AuthenticationPrincipal UserPrincipal principal) {
+        if (principal == null) {
+            return new SessionState(false, null);
+        }
+        return users.findById(principal.id()).map(u -> new SessionState(true, UserDto.from(u)))
+                .orElse(new SessionState(false, null));
+    }
+
     @GetMapping("/me")
     @Operation(summary = "The currently signed-in user (401 when anonymous)")
     public UserDto me(@AuthenticationPrincipal UserPrincipal principal) {

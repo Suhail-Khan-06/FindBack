@@ -27,6 +27,7 @@ import org.springframework.security.web.context.SecurityContextHolderFilter;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfAuthenticationStrategy;
+import org.springframework.security.web.csrf.CsrfException;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
 
 @Configuration
@@ -55,7 +56,7 @@ public class SecurityConfig {
                 .securityContext(ctx -> ctx.securityContextRepository(securityContextRepository))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/register").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/auth/csrf", "/api/auth/me").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/auth/csrf", "/api/auth/me", "/api/auth/session").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/reports", "/api/reports/*", "/api/reports/*/photo",
                                 "/api/locations", "/api/meta/**").permitAll()
                         .requestMatchers("/api/docs/**", "/api/openapi/**", "/api/openapi").permitAll()
@@ -67,8 +68,13 @@ public class SecurityConfig {
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint((request, response, e) ->
                                 writeProblem(response, 401, "UNAUTHENTICATED", "Sign in to continue"))
-                        .accessDeniedHandler((request, response, e) ->
-                                writeProblem(response, 403, "FORBIDDEN", "You do not have permission to do that")))
+                        .accessDeniedHandler((request, response, e) -> {
+                            if (e instanceof CsrfException) {
+                                writeProblem(response, 403, "CSRF_INVALID", "Your session token expired. Please retry.");
+                            } else {
+                                writeProblem(response, 403, "FORBIDDEN", "You do not have permission to do that");
+                            }
+                        }))
                 .formLogin(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .requestCache(AbstractHttpConfigurer::disable)

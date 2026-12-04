@@ -65,6 +65,10 @@ findback:
   storage:
     type: ${FINDBACK_STORAGE:local}
     local-dir: ${FINDBACK_UPLOAD_DIR:../.data/uploads}
+  web:
+    # Where the built React app is served from. The Docker image bakes it into the jar (classpath:/static/);
+    # locally, point this at file:../frontend/dist/ to serve a production build from Spring Boot.
+    static-locations: ${FINDBACK_STATIC_LOCATIONS:classpath:/static/}
   admin:
     email: ${FINDBACK_ADMIN_EMAIL:}
     password: ${FINDBACK_ADMIN_PASSWORD:}

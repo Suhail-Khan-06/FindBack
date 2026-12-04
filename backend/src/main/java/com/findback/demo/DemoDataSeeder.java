@@ -16,6 +16,7 @@ import com.findback.user.Role;
 import com.findback.user.User;
 import com.findback.user.UserRepository;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZoneId;
@@ -186,6 +187,41 @@ public class DemoDataSeeder implements ApplicationRunner {
                 UPDATE reports SET created_at = occurred_at + interval '2 hours',
                                    updated_at = greatest(updated_at, occurred_at + interval '2 hours')
                  WHERE created_at > occurred_at + interval '2 hours'""");
+        // The key recovery happened "a day after it was handed in", not at seed time.
+        backdateRecovery(keysClaim, Duration.ofHours(26), keys, fatimaLost);
+    }
+
+    /**
+     * Shifts a completed claim's timeline (claim, messages, resolved reports and their notifications) so it
+     * completes {@code afterFound} after the found report was created. The audit log is left untouched: it
+     * records when rows were really written, which is the honest answer for seeded data.
+     */
+    private void backdateRecovery(Long claimId, Duration afterFound, Long foundId, Long lostId) {
+        Long shiftSeconds = jdbc.queryForObject("""
+                SELECT extract(epoch FROM (r.created_at + make_interval(secs => ?)) - c.completed_at)::bigint
+                  FROM claims c JOIN reports r ON r.id = c.report_id WHERE c.id = ?""",
+                Long.class, afterFound.toSeconds(), claimId);
+        if (shiftSeconds == null || shiftSeconds >= 0) {
+            return;
+        }
+        jdbc.update("""
+                UPDATE claims SET created_at = created_at + make_interval(secs => ?),
+                                  updated_at = updated_at + make_interval(secs => ?),
+                                  decided_at = decided_at + make_interval(secs => ?),
+                                  finder_confirmed_at = finder_confirmed_at + make_interval(secs => ?),
+                                  claimant_confirmed_at = claimant_confirmed_at + make_interval(secs => ?),
+                                  completed_at = completed_at + make_interval(secs => ?)
+                 WHERE id = ?""", shiftSeconds, shiftSeconds, shiftSeconds, shiftSeconds, shiftSeconds, shiftSeconds,
+                claimId);
+        jdbc.update("UPDATE claim_messages SET created_at = created_at + make_interval(secs => ?) WHERE claim_id = ?",
+                shiftSeconds, claimId);
+        jdbc.update("""
+                UPDATE reports SET resolved_at = resolved_at + make_interval(secs => ?),
+                                   updated_at = greatest(created_at, updated_at + make_interval(secs => ?))
+                 WHERE id IN (?, ?)""", shiftSeconds, shiftSeconds, foundId, lostId);
+        jdbc.update("""
+                UPDATE notifications SET created_at = created_at + make_interval(secs => ?)
+                 WHERE link IN (?, ?, ?)""", shiftSeconds, "/claims/" + claimId, "/items/" + foundId, "/items/" + lostId);
     }
 
     private UserPrincipal user(String handle, String name, String hash, Role role) {

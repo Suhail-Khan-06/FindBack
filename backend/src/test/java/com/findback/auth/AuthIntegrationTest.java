@@ -136,4 +136,15 @@ class AuthIntegrationTest extends IntegrationTest {
                 .andExpect(status().isCreated()).andReturn();
         return (MockHttpSession) result.getRequest().getSession(false);
     }
+
+    @Test
+    void sessionEndpointReportsStateWithoutErrors() throws Exception {
+        mvc.perform(get("/api/auth/session"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.authenticated").value(false));
+        mvc.perform(get("/api/auth/session").with(com.findback.support.Fixtures.as(fixtures.user("Sara Session"))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.authenticated").value(true))
+                .andExpect(jsonPath("$.user.displayName").value("Sara Session"));
+    }
 }

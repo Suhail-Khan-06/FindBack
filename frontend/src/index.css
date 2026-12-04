@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/*
+ * FindBack design tokens. Warm neutrals, one confident brand teal, and three semantic hues
+ * used only for item state: amber = lost, teal = found, violet = returned.
+ */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.985 0.003 85);
+  --foreground: oklch(0.22 0.012 60);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.47 0.085 186);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.955 0.006 85);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.962 0.005 85);
+  --muted-foreground: oklch(0.5 0.013 60);
+  --accent: oklch(0.955 0.022 186);
+  --accent-foreground: oklch(0.33 0.07 186);
+  --destructive: oklch(0.56 0.2 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.905 0.007 80);
+  --input: oklch(0.88 0.008 80);
+  --ring: oklch(0.6 0.09 186);
+  --lost: oklch(0.6 0.15 55);
+  --lost-soft: oklch(0.965 0.035 75);
+  --lost-ink: oklch(0.45 0.12 50);
+  --found: oklch(0.5 0.09 186);
+  --found-soft: oklch(0.96 0.03 186);
+  --found-ink: oklch(0.38 0.07 186);
+  --returned: oklch(0.52 0.15 285);
+  --returned-soft: oklch(0.962 0.025 285);
+  --returned-ink: oklch(0.42 0.14 285);
+  --success: oklch(0.55 0.13 150);
+  --warning: oklch(0.7 0.14 75);
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-lost: var(--lost);
+  --color-lost-soft: var(--lost-soft);
+  --color-lost-ink: var(--lost-ink);
+  --color-found: var(--found);
+  --color-found-soft: var(--found-soft);
+  --color-found-ink: var(--found-ink);
+  --color-returned: var(--returned);
+  --color-returned-soft: var(--returned-soft);
+  --color-returned-ink: var(--returned-ink);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
