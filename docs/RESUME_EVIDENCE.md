@@ -6,7 +6,7 @@ bullet.
 
 ## Resume bullets (pick 3)
 
-**FindBack: Lost & Found Platform** | Java 21, Spring Boot, PostgreSQL, React, TypeScript | GitHub link
+**FindBack: Lost & Found Platform** | Java 21, Spring Boot, PostgreSQL, React, TypeScript | [GitHub](https://github.com/Suhail-Khan-06/FindBack) · [Live demo](https://findback-pozp.onrender.com)
 
 1. Built a full-stack lost-and-found platform (Spring Boot 4 + PostgreSQL 17, React 19 + TypeScript) with
    session auth, CSRF, role- and ownership-based access control and private verification claims, backed by
@@ -42,8 +42,9 @@ Only what the code actually uses:
 | Vitest, Testing Library, Playwright | `frontend/src/**/*.test.tsx`, `frontend/e2e` |
 | Docker (multi-stage), Docker Compose, GitHub Actions | `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml` |
 
-Do **not** claim: Kubernetes, microservices, Redis, Kafka, machine learning or AI matching, production users,
-or a live deployment (not deployed yet).
+Do **not** claim: Kubernetes, microservices, Redis, Kafka, machine learning or AI matching, or production users.
+You **can** link the live demo: https://findback-pozp.onrender.com (a read-only demo with fictional data, not a
+production service with real users).
 
 ## Pitches
 

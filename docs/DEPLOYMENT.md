@@ -9,7 +9,7 @@ database**. No other infrastructure is needed.
 |---|---|
 | Local, Docker Compose | Ready: `docker compose up --build`. Not run on the development machine (no Docker there). The image itself builds green in GitHub Actions. |
 | Local, no Docker | Verified on Windows 11 with a project-local PostgreSQL 17 (`scripts/local-postgres.ps1`) and `java -jar`. Used for all manual and E2E testing. |
-| Public demo (free hosting) | **Waiting on the owner's accounts.** The code is on GitHub (`Suhail-Khan-06/FindBack`); Neon and Render sign-ups are the remaining manual steps below. |
+| Public demo (free hosting) | **Live:** https://findback-pozp.onrender.com (Render free web service + Neon free PostgreSQL, read-only demo). Verified with Playwright against the live URL (tour, browse, privacy and read-only checks: 5/5). |
 
 ## Free hosting investigation (checked December 2026)
 

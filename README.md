@@ -5,6 +5,9 @@ what they found. A **deterministic, explainable matching engine** ranks likely p
 verified through a **private question** that only the real owner can answer. The item is marked returned only
 after **both people confirm the handover**.
 
+**Live demo:** https://findback-pozp.onrender.com · **[Guided tour →](https://findback-pozp.onrender.com/demo)**
+(read-only public demo with fictional data; the free server sleeps when idle, so the first visit can take about a minute)
+
 ![Suggested matches with explanations](docs/screenshots/06-matches-desktop.png)
 
 <p align="center">
@@ -93,7 +96,7 @@ One deployable unit: Spring Boot serves the built SPA. The reasoning behind each
 
 ## Project status
 
-Feature-complete and tested locally. The public deployment is prepared (`render.yaml`, `Dockerfile`) but
-not live: it needs the repository owner to create hosting accounts. See [FINAL_REPORT.md](FINAL_REPORT.md).
+Feature-complete, with CI green on every push. Deployed as a read-only public demo on Render (app) and Neon
+(PostgreSQL) free tiers: https://findback-pozp.onrender.com. See [FINAL_REPORT.md](FINAL_REPORT.md).
 
 All people and items in the demo data are fictional.

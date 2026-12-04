@@ -17,9 +17,14 @@ React 19 / TypeScript SPA served from the same origin. Every required role, work
 Everything is tested at three levels. Benchmarks measured at 10k and 100k reports found a real scaling
 problem, which was then fixed and re-measured.
 
-**Not done:** the public deployment. Every free host requires the owner to create an account and connect a
-repository, and pushing to a remote needs the owner's confirmation. The configuration is ready (`Dockerfile`,
-`render.yaml`, documented Neon + Render steps).
+**Deployed:** https://findback-pozp.onrender.com (Render free web service + Neon free PostgreSQL, read-only demo
+mode, set up by the owner by following `docs/DEPLOYMENT.md`). Verified live:
+
+- readiness UP and demo data present (20 reports);
+- full CSP, `X-Frame-Options: DENY`, `nosniff`, HSTS;
+- `Secure; HttpOnly; SameSite=Lax` session cookie and `Secure` CSRF cookie;
+- Playwright `demo.spec.ts` + `browse.spec.ts` against the live URL: 5/5 passed, including the guided tour,
+  private-field checks and `403 DEMO_READ_ONLY` on writes.
 
 ## Verification results (this machine)
 
@@ -82,8 +87,8 @@ because of its run time, and it was run separately.
 
 ## Deviations and limitations (honest list)
 
-- **Not deployed publicly yet**: it needs the owner's Neon and Render accounts. The image builds in CI, but no
-  container has been run outside CI.
+- The live demo runs on free tiers: the app sleeps after 15 minutes idle (about a minute to wake), and the free
+  database is limited to 1 GB.
 - **Matching evaluation is synthetic and small** (25 + 15 held-out queries, written by the same author as the
   rules). It shows the rules behave as designed, not real-world accuracy.
 - **Rate limits are in memory** (single instance). There is no email verification or password reset (it needs
@@ -98,7 +103,7 @@ because of its run time, and it was run separately.
 ## How to continue
 
 1. Done: pushed to https://github.com/Suhail-Khan-06/FindBack, and CI is green.
-2. Deploy the public demo by following `docs/DEPLOYMENT.md` (Neon + Render, read-only demo mode).
+2. Done: live at https://findback-pozp.onrender.com. Turn on Render auto-deploy so pushes to `main` update it.
 3. Optional next features: email verification, Spring Session JDBC for multiple instances, a tighter matching
    prefilter, image similarity.
 
